@@ -9,10 +9,13 @@
 - [x] One-chapter-at-a-time workflow replaced by the full production build below.
 
 # Final production build (requested 22 Dec 2026)
-- [ ] Complete the rewrite of chapters 2-48: chapters 1-35 now have saved manuscripts with endings; chapters 36-48 remain.
-- [ ] Rewrite the MousaSAT capstone (9 chapters) from a builder's perspective.
-- [ ] Front matter (title, copyright, preface, contents) and appendices.
-- [ ] Code QA pass over every code block, then compile and review the full PDF.
-- Current checkpoint, 22 Dec 2026: Chapters 1-35 are saved in the book working folder under v2; Parts I-VII have manuscript endings. Preface, glossary, templates, launch checklist and reading list are drafted under v2/front. Final assembly is not complete.
-- Latest verified batch: Chapters 32-35, totaling 13,152 words. Extracted TypeScript passed strict type checking and executable tests. Chapter 32 SQL passed embedded PostgreSQL checks. Test scope and limits are saved under v2/qa/chapters-32-35.md. No final PDF was generated.
-- Next writing checkpoint: Chapter 36, Linux & the Command Line. Preserve saved chapters; do not restart them. The full-book editorial review, remaining code/integration QA and page-by-page PDF inspection are still open.
+- [x] Rewrite of chapters 1-48: all 48 chapter manuscripts are saved under v2 (ch01.md-ch48.md).
+- [ ] Rewrite the MousaSAT capstone (9 chapters, cap01-cap09) from a builder's perspective.
+- [x] Front matter text (preface) and appendices drafted under v2/front.
+- [ ] Editorial pass over chapters 2-31 (written by helper writers, not yet read by me);
+      known fixes: Ch 20 code check, Ch 26 trim and one long code line.
+- [ ] Build the full PDF (cover, title, copyright, preface, contents, parts, chapters,
+      capstone, appendices), then inspect every page.
+- Verification records: v2/qa/chapters-32-35.md and v2/qa/chapters-36-48.md.
+  Toolchain can be recreated with v2/qa/setup.sh (the /tmp scratch folder is wiped on restart).
+- Next writing checkpoint: cap01, The Product and Its Domain Model.
