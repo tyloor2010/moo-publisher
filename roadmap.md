@@ -13,3 +13,4 @@
 - [ ] Rewrite the MousaSAT capstone (9 chapters) from a builder's perspective.
 - [ ] Front matter (title, copyright, preface, contents) and appendices.
 - [ ] Code QA pass over every code block, then compile and review the full PDF.
+- Status 22 Dec 2026: preface, glossary, templates, launch checklist and reading list are written (in the book working folder under v2/front). Chapters 2-48 and the 9 capstone chapters are NOT written: the writing runs stopped twice when the workspace ran out of credits. Waiting on credits before restarting; restart in small batches and save each chapter as soon as it is drafted.
