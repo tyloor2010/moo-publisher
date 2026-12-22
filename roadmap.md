@@ -5,4 +5,5 @@
 - [x] Inspect every page and deliver the downloadable PDF.
 
 # Rewrite (second edition draft)
-- [ ] Rewrite and expand the book one chapter or MousaSAT milestone at a time under the saved editorial rules; waiting on the user's choice of the first one.
+- [x] Chapter 1: What Programming Actually Is — rewritten, code verified, delivered as its own PDF.
+- [ ] Chapter 2: Logic, Flow & Problem Solving — waiting on the user's approval of Chapter 1 before starting.
