@@ -6,4 +6,10 @@
 
 # Rewrite (second edition draft)
 - [x] Chapter 1: What Programming Actually Is — rewritten, code verified, delivered as its own PDF.
-- [ ] Chapter 2: Logic, Flow & Problem Solving — waiting on the user's approval of Chapter 1 before starting.
+- [x] One-chapter-at-a-time workflow replaced by the full production build below.
+
+# Final production build (requested 22 Dec 2026)
+- [ ] Rewrite chapters 2-48 to the Chapter 1 standard.
+- [ ] Rewrite the MousaSAT capstone (9 chapters) from a builder's perspective.
+- [ ] Front matter (title, copyright, preface, contents) and appendices.
+- [ ] Code QA pass over every code block, then compile and review the full PDF.
