@@ -25,3 +25,9 @@
 - [x] Chapter 4: eight unfilled placeholders replaced with reconciled figures (200k rows calculated, not measured).
 - [x] Page headers on opening pages corrected; PDF rebuilt (712 pages) and scanned for artifacts.
 - Deliverables: Inside_Software_Engineering_Final_Production.pdf and Inside_Software_Engineering_Final_QA_Audit.md in Files.
+
+# Thinking Machines — initial PDF edition
+- [ ] Write front matter, 16-part / 52-chapter planned contents and Chapters 1–4.
+- [ ] Run all Python/NumPy demonstrations and mathematical checks.
+- [ ] Produce separate downloadable PDF with supplied cover unchanged; inspect every page.
+- Scope confirmed: PDF only, no reading website. Chapters 5–52 are future work, not included manuscript.
