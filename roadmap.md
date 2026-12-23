@@ -34,7 +34,12 @@
 - Scope confirmed: PDF only, no reading website. Chapters 5–52 are future work, not included manuscript.
 
 # Thinking Machines — complete edition (brief of 23 Dec 2026)
-- [ ] Part I fixes: fonts (JetBrains Mono, unambiguous AI), unbroken reference URLs, listing audit.
-- [ ] Chapters 5–52 written to .lovable/thinking-machines/chNN.md, each passing check.py.
+- [x] Part I layout fixes prepared: clearer fonts and unbroken reference links; full-edition visual review remains below.
+- [x] Chapters 1–31 saved; all 31 passed check.py together on 23 Dec 2026 (112 Python listings).
+- [x] Chapter 21 equation repaired; Chapters 22–31 newly written and checked.
+- [ ] Chapters 32–52: continue from Chapter 32, Deterministic Workflows versus Agents.
+- [ ] Fresh whole-manuscript technical and editorial review, bibliography verification, and applicable integration tests.
 - [ ] Rebuild: full contents with page numbers, part openers, no [planned] labels.
 - [ ] Render every page, proofread, deliver PDF + QA notes.
+- Working manuscript: /mnt/documents/.lovable/thinking-machines. No complete-edition PDF has been delivered.
+- PyTorch disappeared between sandbox calls; install and run the complete checker in the same environment.
