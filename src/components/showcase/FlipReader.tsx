@@ -107,7 +107,7 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       if (disposed) return;
       const book = new library.PageFlip(root, {
         width: maxWidth, height: maxWidth * ratio, size: "stretch",
-        minWidth: 120, maxWidth, minHeight: 160, maxHeight,
+        minWidth: Math.min(240, window.innerWidth - 60), maxWidth, minHeight: 160, maxHeight,
         showCover: true, usePortrait: true, autoSize: true,
         flippingTime: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 750,
         maxShadowOpacity: 0.25, mobileScrollSupport: false,

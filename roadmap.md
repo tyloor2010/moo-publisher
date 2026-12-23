@@ -64,3 +64,8 @@
 # Moo showcase site
 - [x] Home page turned into a simple pin-board of all seven Moo titles.
 - [x] A page per title with description, Download PDF and, where available, Read online.
+
+## Moo book previews
+- [x] Preview next to Download PDF on all nine book pages, showing original PDF pages with realistic page turns.
+- [x] Bounded nearby-page rendering for large books; page jump, arrows, and single-page phone layout.
+- [x] Browser checked all nine books through the final page, plus phone layout and original PDF download.
