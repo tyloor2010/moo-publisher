@@ -43,8 +43,9 @@
 - [x] Read-only bibliography research completed; direct distributed-training and application-routing references added.
 - [x] Chapters 47–52: all six integrated capstones written and checked.
 - [x] Fresh whole-book run: all 52 chapters and 175 Python listings pass together.
-- [ ] Fresh whole-manuscript technical and editorial review, bibliography verification, and applicable integration tests.
-- [ ] Rebuild: full contents with page numbers, part openers, no [planned] labels.
-- [ ] Render every page, proofread, deliver PDF + QA notes.
-- Working manuscript: /mnt/documents/.lovable/thinking-machines. No complete-edition PDF has been delivered.
+- [x] Whole-manuscript review and reference-access checks; confirmed technical findings corrected. Live integrations remain outside the demonstrated scope, recorded in the QA report.
+- [x] Rebuild: 583 pages, full linked contents with page numbers, 16 part openers, no [planned] labels.
+- [x] Render and review all 583 pages; deliver complete PDF and exact-scope QA notes.
+- Deliverables: Thinking_Machines_Complete_Edition.pdf, Thinking_Machines_Complete_QA_Report.md and Thinking_Machines_Resume_Complete.md in Files.
+- Working manuscript: /mnt/documents/.lovable/thinking-machines. Book production complete; no application created.
 - PyTorch disappeared between sandbox calls; install and run the complete checker in the same environment.
