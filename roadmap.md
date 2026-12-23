@@ -8,14 +8,15 @@
 - [x] Chapter 1: What Programming Actually Is — rewritten, code verified, delivered as its own PDF.
 - [x] One-chapter-at-a-time workflow replaced by the full production build below.
 
-# Final production build (requested 22 Dec 2026)
-- [x] Rewrite of chapters 1-48: all 48 chapter manuscripts are saved under v2 (ch01.md-ch48.md).
-- [ ] Rewrite the MousaSAT capstone (9 chapters, cap01-cap09) from a builder's perspective.
-- [x] Front matter text (preface) and appendices drafted under v2/front.
-- [ ] Editorial pass over chapters 2-31 (written by helper writers, not yet read by me);
-      known fixes: Ch 20 code check, Ch 26 trim and one long code line.
-- [ ] Build the full PDF (cover, title, copyright, preface, contents, parts, chapters,
-      capstone, appendices), then inspect every page.
-- Verification records: v2/qa/chapters-32-35.md and v2/qa/chapters-36-48.md.
-  Toolchain can be recreated with v2/qa/setup.sh (the /tmp scratch folder is wiped on restart).
-- Next writing checkpoint: cap01, The Product and Its Domain Model.
+# Complete manuscript edition
+- [x] All 48 main chapters and nine MousaSAT capstone manuscripts saved.
+- [x] Front matter, contents, part openers and four appendices assembled.
+- [x] Complete corrected PDF delivered: 712 pages, original cover preserved.
+- [x] Whole-book JS/TS syntax parser, shell/JSON/YAML checks and contact-sheet layout review.
+- [x] QA report with exact verification scope saved beside the PDF.
+- [ ] Before commercial publication: fresh line-by-line technical review of chapters 2-31,
+      complete-program strict checks where earlier records are incomplete, provider/source
+      verification, multi-session concurrency and live integration tests, full-resolution copyedit.
+- Deliverables: Inside_Software_Engineering_Complete_Edition_v2.pdf and
+  Inside_Software_Engineering_QA_Report.md in Files. Working manuscript remains under
+  /mnt/documents/.lovable/inside-book/v2. No application was created or deployed.
