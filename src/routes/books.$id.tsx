@@ -3,6 +3,7 @@ import { ArrowLeft, BookOpen, Download } from "lucide-react";
 
 import { MissingPage, PageError } from "@/components/book/RouteStates";
 import { CoverBoard, SiteFrame } from "@/components/showcase/Showcase";
+import { BookPreview } from "@/components/showcase/BookPreview";
 import { catalogue, fileSize, getTitle } from "@/content/catalogue";
 
 export const Route = createFileRoute("/books/$id")({
@@ -78,6 +79,7 @@ function TitlePage() {
             >
               <Download className="size-4" aria-hidden /> Download PDF
             </a>
+            <BookPreview title={title} />
             {title.readId ? (
               <Link
                 to="/$book"
