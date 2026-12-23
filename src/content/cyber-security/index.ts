@@ -4,6 +4,8 @@ import type { Book } from "../types";
 import { ch1 } from "./ch1";
 import { ch2 } from "./ch2";
 import { ch3 } from "./ch3";
+import { ch4 } from "./ch4";
+import { ch5 } from "./ch5";
 import { beforeYouStart, copyright, titlePage } from "./front";
 
 export const cyberSecurity: Book = {
@@ -17,6 +19,6 @@ export const cyberSecurity: Book = {
     "A pocket handbook on how systems get broken and how to defend them: networks, web applications, Linux hardening, detection and incident response.",
   cover: { url: cover.url, width: 864, height: 1132 },
   startSlug: "before-you-start",
-  sections: [titlePage, copyright, beforeYouStart, ch1, ch2, ch3],
+  sections: [titlePage, copyright, beforeYouStart, ch1, ch2, ch3, ch4, ch5],
   print: { size: "5.5in 8.5in", margin: "17mm 14mm 17mm", fontSize: "9.5pt", runningHeads: true },
 };
