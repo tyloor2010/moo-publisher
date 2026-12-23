@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 
 - Book text is data in `src/content/` (one file per section, typed blocks); `src/components/book/` renders it; routes only compose. Why: copy edits never touch layout code, and screen and print share one renderer.
+- The showcase list is data in `src/content/catalogue.ts` (cover, PDF, optional reader id); `src/components/showcase/` renders it at `/` and `/books/$id`. Why: adding a title is one entry plus two uploaded files, with no page code.

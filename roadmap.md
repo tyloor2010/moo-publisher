@@ -60,3 +60,7 @@
 - [x] Front pages and Chapter 1 written.
 - [x] Chapters 2–6 and quick reference written.
 - [x] Code samples syntax-checked; both books tested in the browser at desktop and phone widths; Cyber Security PDF exported with running heads and page numbers and saved to Files.
+
+# Moo showcase site
+- [x] Home page turned into a simple pin-board of all seven Moo titles.
+- [x] A page per title with description, Download PDF and, where available, Read online.

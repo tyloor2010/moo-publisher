@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookIndexRouteImport } from './routes/$book.index'
 import { Route as BookSlugRouteImport } from './routes/$book.$slug'
 import { Route as BookPrintRouteImport } from './routes/$book.print'
+import { Route as BooksIdRouteImport } from './routes/books.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,17 +35,24 @@ const BookPrintRoute = BookPrintRouteImport.update({
   path: '/$book/print',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BooksIdRoute = BooksIdRouteImport.update({
+  id: '/books/$id',
+  path: '/books/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$book/$slug': typeof BookSlugRoute
   '/$book/print': typeof BookPrintRoute
+  '/books/$id': typeof BooksIdRoute
   '/$book/': typeof BookIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$book/$slug': typeof BookSlugRoute
   '/$book/print': typeof BookPrintRoute
+  '/books/$id': typeof BooksIdRoute
   '/$book': typeof BookIndexRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,28 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$book/$slug': typeof BookSlugRoute
   '/$book/print': typeof BookPrintRoute
+  '/books/$id': typeof BooksIdRoute
   '/$book/': typeof BookIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$book/$slug' | '/$book/print' | '/$book/'
+  fullPaths: '/' | '/$book/$slug' | '/$book/print' | '/books/$id' | '/$book/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$book/$slug' | '/$book/print' | '/$book'
-  id: '__root__' | '/' | '/$book/$slug' | '/$book/print' | '/$book/'
+  to: '/' | '/$book/$slug' | '/$book/print' | '/books/$id' | '/$book'
+  id:
+    | '__root__'
+    | '/'
+    | '/$book/$slug'
+    | '/$book/print'
+    | '/books/$id'
+    | '/$book/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookSlugRoute: typeof BookSlugRoute
   BookPrintRoute: typeof BookPrintRoute
+  BooksIdRoute: typeof BooksIdRoute
   BookIndexRoute: typeof BookIndexRoute
 }
 
@@ -99,6 +115,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookPrintRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/books/$id': {
+      id: '/books/$id'
+      path: '/books/$id'
+      fullPath: '/books/$id'
+      preLoaderRoute: typeof BooksIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -106,6 +129,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookSlugRoute: BookSlugRoute,
   BookPrintRoute: BookPrintRoute,
+  BooksIdRoute: BooksIdRoute,
   BookIndexRoute: BookIndexRoute,
 }
 export const routeTree = rootRouteImport
