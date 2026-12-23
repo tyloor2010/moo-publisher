@@ -2,7 +2,7 @@ import aerocoreCover from "@/assets/aerocore-x-cover.webp.asset.json";
 import aerocorePdf from "@/assets/aerocore-x.pdf.asset.json";
 import cyberCover from "@/assets/cyber-security-cover.webp.asset.json";
 import cyberPdf from "@/assets/cyber-security.pdf.asset.json";
-import devFieldCover from "@/assets/the-dev-field-book-cover.webp.asset.json";
+import devFieldCover from "@/assets/dev-field-book-illustrated-cover.jpeg.asset.json";
 import devFieldPdf from "@/assets/the-dev-field-book.pdf.asset.json";
 import insideCover from "@/assets/inside-software-engineering-cover.webp.asset.json";
 import insidePdf from "@/assets/inside-software-engineering.pdf.asset.json";
@@ -135,7 +135,7 @@ export const catalogue: CatalogueTitle[] = [
     pages: 93,
     description:
       "A practical reference for web development, robotics, games and AI. Code to copy, tables to print and shortcuts to keep nearby while you build.",
-    cover: { url: devFieldCover.url, width: 800, height: 1132 },
+    cover: { url: devFieldCover.url, width: 1465, height: 1920 },
     pdf: {
       url: devFieldPdf.url,
       filename: "The Dev Field Book.pdf",
