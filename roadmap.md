@@ -35,10 +35,12 @@
 
 # Thinking Machines — complete edition (brief of 23 Dec 2026)
 - [x] Part I layout fixes prepared: clearer fonts and unbroken reference links; full-edition visual review remains below.
-- [x] Chapters 1–33 saved and checked (118 Python listings); Chapters 1–31 passed together, then 32–33 passed separately.
+- [x] Chapters 1–36 saved and checked (127 Python listings); Chapters 1–31 passed together, then 32–36 passed separately.
 - [x] Chapter 21 equation repaired; Chapters 22–31 newly written and checked.
 - [x] Chapters 32–33: deterministic workflows, bounded agents, tool execution, approval and idempotency checks.
-- [ ] Chapters 34–52: continue from Chapter 34, Computer Vision and OCR.
+- [x] Chapters 34–36: computer vision/OCR, diffusion/speech, vision-language/video; numerical examples checked.
+- [ ] Chapters 37–52: continue from Chapter 37, Fine-Tuning versus RAG versus Prompting.
+- [ ] Read-only bibliography research for Chapters 37–52 is running; fold verified sources into subsequent writing.
 - [ ] Fresh whole-manuscript technical and editorial review, bibliography verification, and applicable integration tests.
 - [ ] Rebuild: full contents with page numbers, part openers, no [planned] labels.
 - [ ] Render every page, proofread, deliver PDF + QA notes.
