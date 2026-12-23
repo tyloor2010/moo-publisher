@@ -6,6 +6,8 @@ import devFieldCover from "@/assets/the-dev-field-book-cover.webp.asset.json";
 import devFieldPdf from "@/assets/the-dev-field-book.pdf.asset.json";
 import insideCover from "@/assets/inside-software-engineering-cover.webp.asset.json";
 import insidePdf from "@/assets/inside-software-engineering.pdf.asset.json";
+import perfectEssayCover from "@/assets/perfect-essay-cover.webp.asset.json";
+import perfectEssayPdf from "@/assets/perfect-essay.pdf.asset.json";
 import signalxCover from "@/assets/signalx-cover.webp.asset.json";
 import signalxPdf from "@/assets/signalx.pdf.asset.json";
 import thinkingCover from "@/assets/thinking-machines-cover.webp.asset.json";
@@ -138,6 +140,22 @@ export const catalogue: CatalogueTitle[] = [
       url: devFieldPdf.url,
       filename: "The Dev Field Book.pdf",
       bytes: devFieldPdf.size,
+    },
+  },
+  {
+    id: "perfect-essay",
+    title: "How to Write a Perfect Essay",
+    subtitle: "A practical guide to planning, drafting and editing an essay.",
+    author: "Mohamed Nasser",
+    kind: "Book",
+    pages: 24,
+    description:
+      "Nineteen short chapters take you from reading the question to the final edit, with a fully annotated essay, three worksheets and a one-page checklist.",
+    cover: { url: perfectEssayCover.url, width: 800, height: 1132 },
+    pdf: {
+      url: perfectEssayPdf.url,
+      filename: "How to Write a Perfect Essay.pdf",
+      bytes: perfectEssayPdf.size,
     },
   },
 ];
