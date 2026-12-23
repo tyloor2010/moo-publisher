@@ -76,3 +76,7 @@
 - [x] Automatic publishing workflow added for GitHub Pages.
 - [ ] Owner connects the project to GitHub and sets Pages → Source → GitHub Actions (only he can do this).
 - [ ] After the GitHub Pages site is confirmed live: remove the old copies in Lovable file storage (`src/assets/*.asset.json`) with the owner's approval.
+
+## Essay cover and preview glitch
+- [x] Owner's supplied cover set for How to Write a Perfect Essay.
+- [x] Preview glitch fixed: the book now fits the window at every size, the closed cover is centred, and it re-fits on resize.

@@ -133,7 +133,7 @@ export const catalogue: CatalogueTitle[] = [
     pages: 24,
     description:
       "Nineteen short chapters take you from reading the question to the final edit, with a fully annotated essay, three worksheets and a one-page checklist.",
-    cover: { url: fileUrl("perfect-essay-cover.webp"), width: 800, height: 1132 },
+    cover: { url: fileUrl("perfect-essay-illustrated-cover.webp"), width: 800, height: 1048 },
     pdf: {
       url: fileUrl("perfect-essay.pdf"),
       filename: "How to Write a Perfect Essay.pdf",

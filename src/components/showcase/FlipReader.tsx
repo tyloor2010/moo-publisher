@@ -14,6 +14,37 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
   const [error, setError] = useState(false);
   const [jump, setJump] = useState("1");
   const [landscape, setLandscape] = useState(false);
+  // Which way a lone cover slides so it sits in the middle instead of beside an empty half.
+  const [shift, setShift] = useState<"none" | "left" | "right">("none");
+  // Bumped when the window changes size, so the book is laid out again to fit it.
+  const [layout, setLayout] = useState(0);
+  const pageIndex = useRef(0);
+
+  useEffect(() => {
+    pageIndex.current = 0;
+    setPage(1);
+    setJump("1");
+  }, [title]);
+
+  useEffect(() => {
+    let timer: number | undefined;
+    let last = { width: window.innerWidth, height: window.innerHeight };
+    const onResize = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        // A phone's address bar sliding away changes the height a little; that is not a new layout.
+        const changed = window.innerWidth !== last.width || Math.abs(window.innerHeight - last.height) > 120;
+        if (!changed) return;
+        last = { width: window.innerWidth, height: window.innerHeight };
+        setLayout((value) => value + 1);
+      }, 250);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   useEffect(() => {
     let disposed = false;
@@ -21,10 +52,13 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
     let cancelLoad: (() => void) | undefined;
     const images = new Map<number, string>();
     const pending = new Set<number>();
-    let current = 0;
+    const start = pageIndex.current;
+    let current = start;
     let queue = Promise.resolve();
     const root = document.createElement("div");
     host.current?.appendChild(root);
+    setReady(false);
+    setShift("none");
 
     async function open() {
       const [pdfjs, library] = await Promise.all([import("pdfjs-dist"), import("page-flip")]);
@@ -38,8 +72,13 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       const first = await pdf.getPage(1);
       const viewport = first.getViewport({ scale: 1 });
       const ratio = viewport.height / viewport.width;
-      const maxHeight = Math.max(260, Math.min(1000, window.innerHeight - 260));
-      const maxWidth = Math.min(650, maxHeight / ratio);
+      // Fit the book inside the window in both directions, so no page is ever cut off.
+      const stageWidth = host.current?.clientWidth ?? window.innerWidth - 48;
+      const stageHeight = Math.max(220, Math.min(1000, window.innerHeight - 250));
+      const spread = stageWidth >= 640;
+      const pageWidth = Math.floor(Math.min(650, spread ? stageWidth / 2 : stageWidth, stageHeight / ratio));
+      const pageHeight = Math.floor(pageWidth * ratio);
+      root.style.width = `${spread ? pageWidth * 2 : pageWidth}px`;
       const nodes = Array.from({ length: pdf.numPages }, (_, index) => {
         const node = document.createElement("div");
         node.className = "flip-paper";
@@ -58,7 +97,7 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
         const pdfPage = await pdf.getPage(index + 1);
         if (disposed) return;
         const original = pdfPage.getViewport({ scale: 1 });
-        const scaled = pdfPage.getViewport({ scale: Math.min(2, maxWidth * 1.7 / original.width) });
+        const scaled = pdfPage.getViewport({ scale: Math.min(2, Math.max(pageWidth, 300) * 1.7 / original.width) });
         const canvas = document.createElement("canvas");
         canvas.width = Math.ceil(scaled.width);
         canvas.height = Math.ceil(scaled.height);
@@ -103,28 +142,42 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
         }
       }
 
-      await renderPage(0);
+      const settle = (index: number) => {
+        if (!spread) setShift("none");
+        else if (index === 0) setShift("left");
+        else if (index === nodes.length - 1 && nodes.length % 2 === 0) setShift("right");
+        else setShift("none");
+      };
+
+      await renderPage(start);
       if (disposed) return;
       const book = new library.PageFlip(root, {
-        width: maxWidth, height: maxWidth * ratio, size: "stretch",
-        minWidth: Math.min(240, window.innerWidth - 60), maxWidth, minHeight: 160, maxHeight,
-        showCover: true, usePortrait: true, autoSize: true,
+        width: pageWidth, height: pageHeight, size: "fixed", startPage: start,
+        showCover: true, usePortrait: true, autoSize: false,
         flippingTime: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 750,
         maxShadowOpacity: 0.25, mobileScrollSupport: false,
       });
       flip.current = book;
       book.on("flip", (event) => {
         if (disposed || typeof event.data !== "number") return;
+        pageIndex.current = event.data;
         setPage(event.data + 1);
         setJump(String(event.data + 1));
         nearby(event.data);
+        settle(event.data);
+      });
+      book.on("changeState", (event) => {
+        if (disposed) return;
+        if (event.data === "flipping" || event.data === "user_fold") setShift("none");
+        else if (event.data === "read") settle(pageIndex.current);
       });
       book.loadFromHTML(nodes);
       setLandscape(book.getOrientation() === "landscape");
+      settle(start);
       book.on("changeOrientation", (event) => {
         if (!disposed) setLandscape(event.data === "landscape");
       });
-      nearby(0);
+      nearby(start);
       setReady(true);
     }
     void open().catch(() => { if (!disposed) setError(true); });
@@ -136,7 +189,7 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       cancelLoad?.();
       for (const url of images.values()) URL.revokeObjectURL(url);
     };
-  }, [title]);
+  }, [title, layout]);
 
   const buttonClass = "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background text-heading hover:bg-accent disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-primary";
   const lastVisible = landscape && page > 1 ? Math.min(total, page + 1) : page;
@@ -149,7 +202,7 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
     }}>
       {error && <p role="alert" className="text-center text-destructive">This preview could not load. You can still download the original PDF below.</p>}
       {!ready && !error && <p role="status" className="text-center text-muted-foreground">Opening book…</p>}
-      <div ref={host} className="flip-stage" aria-label="Book pages" />
+      <div ref={host} className="flip-stage" data-shift={shift} data-layout={layout} aria-label="Book pages" />
       <div className="flip-toolbar">
         <button aria-label="Previous page" className={buttonClass} disabled={!ready || page === 1} onClick={() => flip.current?.flipPrev()}><ArrowLeft className="size-4" aria-hidden /></button>
         <p role="status" aria-live="polite" className="text-sm tabular-nums">{ready ? pageLabel : "Loading…"}</p>
