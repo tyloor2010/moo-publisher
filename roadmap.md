@@ -58,5 +58,5 @@
 ## Cyber Security (same reading app, pocket print edition)
 - [x] App reorganised for several books: shelf at /, each book at /<book>/; per-book colours, print size and running heads.
 - [x] Front pages and Chapter 1 written.
-- [ ] Chapters 2–6 and quick reference.
+- [x] Chapters 2–6 and quick reference written.
 - [ ] Verify commands and code; browser check; export PDF (60–90 pages, running heads, page numbers) to Files — user asked for a downloadable PDF.
