@@ -69,3 +69,10 @@
 - [x] Preview next to Download PDF on all nine book pages, showing original PDF pages with realistic page turns.
 - [x] Bounded nearby-page rendering for large books; page jump, arrows, and single-page phone layout.
 - [x] Browser checked all nine books through the final page, plus phone layout and original PDF download.
+
+## Move to GitHub Pages
+- [x] Books and covers copied into the site's own files; no page depends on Lovable file storage.
+- [x] Static build of all 34 pages working from a sub-folder; preview, download and reader checked on that build.
+- [x] Automatic publishing workflow added for GitHub Pages.
+- [ ] Owner connects the project to GitHub and sets Pages → Source → GitHub Actions (only he can do this).
+- [ ] After the GitHub Pages site is confirmed live: remove the old copies in Lovable file storage (`src/assets/*.asset.json`) with the owner's approval.

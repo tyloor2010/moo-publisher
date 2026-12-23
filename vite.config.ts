@@ -25,7 +25,8 @@ export default defineConfig({
     ...(staticSite
       ? {
           pages: staticPages(process.cwd()).map((path) => ({ path })),
-          prerender: { enabled: true, autoStaticPathsDiscovery: false },
+          // The page list is complete, so links are not followed (a followed PDF link fails the build).
+          prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false },
         }
       : {}),
   },

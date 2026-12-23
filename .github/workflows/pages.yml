@@ -32,11 +32,15 @@ jobs:
           VITE_STATIC_SITE: "true"
           # "/repo-name/" for a project site, "/" for a custom domain or a user site.
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}/
-      - name: Use the site itself for unknown addresses
-        run: cp dist/client/index.html dist/client/404.html
+      - name: Collect the built pages, and use the site itself for unknown addresses
+        run: |
+          if [ -d .output/public ]; then out=.output/public; else out=dist/client; fi
+          test -f "$out/index.html"
+          mv "$out" site
+          cp site/index.html site/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: site
 
   deploy:
     needs: build
