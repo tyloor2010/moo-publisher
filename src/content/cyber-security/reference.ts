@@ -6,7 +6,7 @@ export const quickReference: Section = {
   kicker: "Back Matter",
   title: "Quick Reference",
   navLabel: "Quick Reference",
-  lede: "The commands and checklists from the book, on two pages.",
+  lede: "The commands and checklists from the book, in one place.",
   plain: false,
   blocks: [
     h2("Commands by question"),

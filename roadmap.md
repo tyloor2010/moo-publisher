@@ -59,4 +59,4 @@
 - [x] App reorganised for several books: shelf at /, each book at /<book>/; per-book colours, print size and running heads.
 - [x] Front pages and Chapter 1 written.
 - [x] Chapters 2–6 and quick reference written.
-- [ ] Verify commands and code; browser check; export PDF (60–90 pages, running heads, page numbers) to Files — user asked for a downloadable PDF.
+- [x] Code samples syntax-checked; both books tested in the browser at desktop and phone widths; Cyber Security PDF exported with running heads and page numbers and saved to Files.

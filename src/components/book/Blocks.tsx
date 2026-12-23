@@ -177,7 +177,7 @@ export function BlockView({ block, book }: { block: Block; book: Book }) {
       return <CodeBlock label={block.label} text={block.text} />;
     case "table":
       return (
-        <div className="avoid-break my-8 overflow-x-auto">
+        <div className="my-8 overflow-x-auto">
           <table className="w-full border-collapse text-left font-sans text-sm leading-snug">
             <thead>
               <tr className="border-b-2 border-heading">
@@ -196,7 +196,7 @@ export function BlockView({ block, book }: { block: Block; book: Book }) {
                       key={cellIndex}
                       className={`py-2.5 pr-4 ${cellIndex === 0 ? "font-medium text-heading" : ""}`}
                     >
-                      {cell}
+                      <Inline text={cell} />
                     </td>
                   ))}
                 </tr>

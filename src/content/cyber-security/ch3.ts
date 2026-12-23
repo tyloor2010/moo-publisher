@@ -160,7 +160,6 @@ box.textContent = "Hello, " + name;`,
       "This is the most common serious flaw in real applications and the one scanners are worst at finding, because the request is perfectly valid. It's just made by the wrong person.",
     ),
     fix({
-      badLabel: "Vulnerable",
       bad: `app.get("/invoices/:id", requireLogin,
   async (req, res) => {
     const { rows } = await db.query(

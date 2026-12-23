@@ -26,7 +26,7 @@ export const ch2: Section = {
       "**HTTP.** Inside the tunnel goes the actual request: method, path, headers, cookies, body. An observer sees none of it. They see that a connection to `app.example.com` exists, how much data moved, and when.",
     ),
     p(
-      "Keep that split in mind. TLS hides *what* you said, not *who* you talked to. And it protects the hop to the server only. What the server does with your password after decrypting it is Chapter 3's problem.",
+      "Keep that split in mind. TLS hides what you said, not who you talked to. And it protects the hop to the server only. What the server does with your password after decrypting it is Chapter 3's problem.",
     ),
 
     h2("Ports, and what silence means"),
@@ -110,8 +110,8 @@ set-cookie: sid=9f2c...; Path=/; Secure; HttpOnly; SameSite=Lax`,
       `$ openssl s_client -connect app.example.com:443 \\
     -servername app.example.com </dev/null 2>/dev/null \\
   | openssl x509 -noout -subject -issuer -dates
-subject=CN = app.example.com
-issuer=C = US, O = Let's Encrypt, CN = R11
+subject=CN=app.example.com
+issuer=C=US, O=Let's Encrypt, CN=R11
 notBefore=Mar  2 08:14:11 2026 GMT
 notAfter=May 31 08:14:10 2026 GMT`,
     ),
