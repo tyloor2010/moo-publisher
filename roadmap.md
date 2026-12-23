@@ -49,3 +49,8 @@
 - Deliverables: Thinking_Machines_Complete_Edition.pdf, Thinking_Machines_Complete_QA_Report.md and Thinking_Machines_Resume_Complete.md in Files.
 - Working manuscript: /mnt/documents/.lovable/thinking-machines. Book production complete; no application created.
 - PyTorch disappeared between sandbox calls; install and run the complete checker in the same environment.
+
+## Vibe Coder (reading web app)
+- [x] Cover, title page, colophon, preface, six chapters and cheat sheet written as content data.
+- [x] Reading layout: contents panel, progress line, prev/next, callouts, prompt cards, copy buttons, print edition.
+- [ ] Check in the browser at desktop and phone widths; run content tests.
