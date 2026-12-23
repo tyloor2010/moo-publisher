@@ -20,3 +20,8 @@
 - Deliverables: Inside_Software_Engineering_Complete_Edition_v2.pdf and
   Inside_Software_Engineering_QA_Report.md in Files. Working manuscript remains under
   /mnt/documents/.lovable/inside-book/v2. No application was created or deployed.
+
+# Final production edition
+- [x] Chapter 4: eight unfilled placeholders replaced with reconciled figures (200k rows calculated, not measured).
+- [x] Page headers on opening pages corrected; PDF rebuilt (712 pages) and scanned for artifacts.
+- Deliverables: Inside_Software_Engineering_Final_Production.pdf and Inside_Software_Engineering_Final_QA_Audit.md in Files.
