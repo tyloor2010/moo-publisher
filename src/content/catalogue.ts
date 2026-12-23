@@ -2,6 +2,8 @@ import aerocoreCover from "@/assets/aerocore-x-cover.webp.asset.json";
 import aerocorePdf from "@/assets/aerocore-x.pdf.asset.json";
 import cyberCover from "@/assets/cyber-security-cover.webp.asset.json";
 import cyberPdf from "@/assets/cyber-security.pdf.asset.json";
+import devFieldCover from "@/assets/the-dev-field-book-cover.webp.asset.json";
+import devFieldPdf from "@/assets/the-dev-field-book.pdf.asset.json";
 import insideCover from "@/assets/inside-software-engineering-cover.webp.asset.json";
 import insidePdf from "@/assets/inside-software-engineering.pdf.asset.json";
 import signalxCover from "@/assets/signalx-cover.webp.asset.json";
@@ -121,6 +123,22 @@ export const catalogue: CatalogueTitle[] = [
       "An open-source alternative to commercial handheld wireless research tools, built from a display-integrated ESP32 board and swappable modules for infrared, NFC, sub-GHz radio and GPS. Includes the parts list and a step-by-step wiring guide.",
     cover: { url: signalxCover.url, width: 800, height: 1132 },
     pdf: { url: signalxPdf.url, filename: "SignalX.pdf", bytes: signalxPdf.size },
+  },
+  {
+    id: "the-dev-field-book",
+    title: "The Dev Field Book",
+    subtitle: "30 chapters of practical reference for web, robotics, games and AI.",
+    author: "Mohamed Nasser",
+    kind: "Book",
+    pages: 93,
+    description:
+      "A practical reference for web development, robotics, games and AI. Code to copy, tables to print and shortcuts to keep nearby while you build.",
+    cover: { url: devFieldCover.url, width: 800, height: 1132 },
+    pdf: {
+      url: devFieldPdf.url,
+      filename: "The Dev Field Book.pdf",
+      bytes: devFieldPdf.size,
+    },
   },
 ];
 
