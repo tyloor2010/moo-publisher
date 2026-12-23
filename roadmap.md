@@ -53,4 +53,4 @@
 ## Vibe Coder (reading web app)
 - [x] Cover, title page, colophon, preface, six chapters and cheat sheet written as content data.
 - [x] Reading layout: contents panel, progress line, prev/next, callouts, prompt cards, copy buttons, print edition.
-- [ ] Check in the browser at desktop and phone widths; run content tests.
+- [x] Checked in the browser at desktop and phone widths; content tests pass; print edition exported to PDF and reviewed.

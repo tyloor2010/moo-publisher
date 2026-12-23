@@ -165,7 +165,7 @@ export function BlockView({ block }: { block: Block }) {
       return <Callout kind={block.kind} text={block.text} />;
     case "compare":
       return (
-        <div className="my-8 grid gap-4 md:grid-cols-2 lg:-mx-10 xl:-mx-20">
+        <div className="avoid-break my-8 grid gap-4 md:grid-cols-2 lg:-mx-10 xl:-mx-20 print:mx-0 print:grid-cols-2">
           <PromptCard tone="bad" text={block.bad} noteText={block.badNote} />
           <PromptCard tone="good" text={block.good} noteText={block.goodNote} />
         </div>
