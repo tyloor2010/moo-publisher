@@ -27,7 +27,8 @@
 - Deliverables: Inside_Software_Engineering_Final_Production.pdf and Inside_Software_Engineering_Final_QA_Audit.md in Files.
 
 # Thinking Machines — initial PDF edition
-- [ ] Write front matter, 16-part / 52-chapter planned contents and Chapters 1–4.
-- [ ] Run all Python/NumPy demonstrations and mathematical checks.
-- [ ] Produce separate downloadable PDF with supplied cover unchanged; inspect every page.
+- [x] Write front matter, 16-part / 52-chapter planned contents and Chapters 1–4.
+- [x] Run all 12 Python/NumPy demonstrations and mathematical checks.
+- [x] Produce separate downloadable PDF with supplied cover unchanged; inspect all 47 pages.
+- Deliverable: Thinking_Machines_Part_I_v2.pdf. Nine contents links checked.
 - Scope confirmed: PDF only, no reading website. Chapters 5–52 are future work, not included manuscript.
