@@ -32,3 +32,9 @@
 - [x] Produce separate downloadable PDF with supplied cover unchanged; inspect all 47 pages.
 - Deliverable: Thinking_Machines_Part_I_v2.pdf. Nine contents links checked.
 - Scope confirmed: PDF only, no reading website. Chapters 5–52 are future work, not included manuscript.
+
+# Thinking Machines — complete edition (brief of 23 Dec 2026)
+- [ ] Part I fixes: fonts (JetBrains Mono, unambiguous AI), unbroken reference URLs, listing audit.
+- [ ] Chapters 5–52 written to .lovable/thinking-machines/chNN.md, each passing check.py.
+- [ ] Rebuild: full contents with page numbers, part openers, no [planned] labels.
+- [ ] Render every page, proofread, deliver PDF + QA notes.
