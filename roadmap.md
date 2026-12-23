@@ -35,9 +35,10 @@
 
 # Thinking Machines — complete edition (brief of 23 Dec 2026)
 - [x] Part I layout fixes prepared: clearer fonts and unbroken reference links; full-edition visual review remains below.
-- [x] Chapters 1–31 saved; all 31 passed check.py together on 23 Dec 2026 (112 Python listings).
+- [x] Chapters 1–33 saved and checked (118 Python listings); Chapters 1–31 passed together, then 32–33 passed separately.
 - [x] Chapter 21 equation repaired; Chapters 22–31 newly written and checked.
-- [ ] Chapters 32–52: continue from Chapter 32, Deterministic Workflows versus Agents.
+- [x] Chapters 32–33: deterministic workflows, bounded agents, tool execution, approval and idempotency checks.
+- [ ] Chapters 34–52: continue from Chapter 34, Computer Vision and OCR.
 - [ ] Fresh whole-manuscript technical and editorial review, bibliography verification, and applicable integration tests.
 - [ ] Rebuild: full contents with page numbers, part openers, no [planned] labels.
 - [ ] Render every page, proofread, deliver PDF + QA notes.
