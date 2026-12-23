@@ -41,7 +41,8 @@
 - [x] Chapters 34–36: computer vision/OCR, diffusion/speech, vision-language/video; numerical examples checked.
 - [x] Chapters 37–46: adaptation, distributed training, evaluation, security, fairness, architecture, routing, serving and lifecycle.
 - [x] Read-only bibliography research completed; direct distributed-training and application-routing references added.
-- [ ] Chapters 47–52: six integrated capstones; continue from Chapter 47, Classical ML Decision System.
+- [x] Chapters 47–52: all six integrated capstones written and checked.
+- [x] Fresh whole-book run: all 52 chapters and 175 Python listings pass together.
 - [ ] Fresh whole-manuscript technical and editorial review, bibliography verification, and applicable integration tests.
 - [ ] Rebuild: full contents with page numbers, part openers, no [planned] labels.
 - [ ] Render every page, proofread, deliver PDF + QA notes.
