@@ -33,3 +33,5 @@ use the editor.
 
 - Book text is data in `src/content/` (one file per section, typed blocks); `src/components/book/` renders it; routes only compose. Why: copy edits never touch layout code, and screen and print share one renderer.
 - The showcase list is data in `src/content/catalogue.ts` (cover, PDF, optional reader id); `src/components/showcase/` renders it at `/` and `/books/$id`. Why: adding a title is one entry plus two uploaded files, with no page code.
+- The site must run as plain files on GitHub Pages, under a sub-folder: no server functions or server routes; book PDFs and covers live in `public/files/` and are addressed with `fileUrl()` (`src/content/files.ts`), never a Lovable asset pointer; every other root-relative address uses `import.meta.env.BASE_URL`. Why: GitHub Pages serves files only, and Lovable asset addresses do not exist there.
+- `.github/workflows/pages.yml` builds with `VITE_STATIC_SITE=true` and `PAGES_BASE`; `scripts/static-pages.ts` derives the page list from `src/content/`. Why: every page must exist as an HTML file, with no list to maintain by hand.

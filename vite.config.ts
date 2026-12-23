@@ -9,10 +9,24 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import { staticPages } from "./scripts/static-pages";
+
+// GitHub Pages build: VITE_STATIC_SITE=true writes every page as an HTML file, and PAGES_BASE is the
+// folder the site is served from ("/repo-name/", or "/" on a custom domain). Unset on Lovable.
+const staticSite = process.env["VITE_STATIC_SITE"] === "true";
+const base = process.env["PAGES_BASE"] ?? "/";
+
 export default defineConfig({
+  vite: { base },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(staticSite
+      ? {
+          pages: staticPages(process.cwd()).map((path) => ({ path })),
+          prerender: { enabled: true, autoStaticPathsDiscovery: false },
+        }
+      : {}),
   },
 });
