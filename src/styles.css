@@ -32,7 +32,7 @@
  */
 
 @theme inline {
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--book-sans);
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-heading: var(--heading);
@@ -114,7 +114,16 @@
   --sidebar-border: oklch(0.9 0 0);
   --sidebar-ring: oklch(0.389 0.126 21.9);
   --heading: oklch(0 0 0);
+  --book-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --good: oklch(0.42 0.08 155);
+}
+
+/* Per-book identity: each cover sets its own accent and heading face. */
+[data-book="cyber-security"] {
+  --primary: oklch(0.339 0.081 11.3);
+  --ring: oklch(0.339 0.081 11.3);
+  --muted: oklch(0.985 0 0);
+  --book-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .dark {
@@ -230,8 +239,12 @@
     padding: 0;
   }
 
+  /* Narrow pages: stack the two cards of a comparison instead of squeezing them. */
+  [data-print-stack] .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .avoid-break,
-  pre,
   tr {
     break-inside: avoid;
   }

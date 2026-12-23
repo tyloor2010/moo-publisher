@@ -1,4 +1,4 @@
-import { check, code, dont, h2, note, ol, p, rule, table, ul, type Section } from "./types";
+import { check, code, dont, h2, note, ol, p, rule, table, ul, type Section } from "../types";
 
 export const ch6: Section = {
   slug: "shipping-without-embarrassment",

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { COVER_SLUG } from "@/content";
 
 type Props = {
+  book: string;
   slug: string;
   className?: string;
   onClick?: () => void;
@@ -11,8 +12,8 @@ type Props = {
   children: ReactNode;
 };
 
-/** Link to a stop in the book: the cover ("") or a section address. */
-export function BookLink({ slug, className, onClick, ariaCurrent, children }: Props) {
+/** Link to a stop in a book: its cover ("") or a section address. */
+export function BookLink({ book, slug, className, onClick, ariaCurrent, children }: Props) {
   const shared = {
     ...(className ? { className } : {}),
     ...(onClick ? { onClick } : {}),
@@ -20,13 +21,13 @@ export function BookLink({ slug, className, onClick, ariaCurrent, children }: Pr
   };
   if (slug === COVER_SLUG) {
     return (
-      <Link to="/" {...shared}>
+      <Link to="/$book" params={{ book }} {...shared}>
         {children}
       </Link>
     );
   }
   return (
-    <Link to="/$slug" params={{ slug }} {...shared}>
+    <Link to="/$book/$slug" params={{ book, slug }} {...shared}>
       {children}
     </Link>
   );

@@ -1,4 +1,4 @@
-import { p, small, type Section } from "./types";
+import { p, small, type Section } from "../types";
 
 export const titlePage: Section = {
   slug: "title-page",

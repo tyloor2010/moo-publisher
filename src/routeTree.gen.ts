@@ -10,53 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SlugRouteImport } from './routes/$slug'
-import { Route as PrintRouteImport } from './routes/print'
+import { Route as BookIndexRouteImport } from './routes/$book.index'
+import { Route as BookSlugRouteImport } from './routes/$book.$slug'
+import { Route as BookPrintRouteImport } from './routes/$book.print'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SlugRoute = SlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
+const BookIndexRoute = BookIndexRouteImport.update({
+  id: '/$book/',
+  path: '/$book/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrintRoute = PrintRouteImport.update({
-  id: '/print',
-  path: '/print',
+const BookSlugRoute = BookSlugRouteImport.update({
+  id: '/$book/$slug',
+  path: '/$book/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookPrintRoute = BookPrintRouteImport.update({
+  id: '/$book/print',
+  path: '/$book/print',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$slug': typeof SlugRoute
-  '/print': typeof PrintRoute
+  '/$book/$slug': typeof BookSlugRoute
+  '/$book/print': typeof BookPrintRoute
+  '/$book/': typeof BookIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$slug': typeof SlugRoute
-  '/print': typeof PrintRoute
+  '/$book/$slug': typeof BookSlugRoute
+  '/$book/print': typeof BookPrintRoute
+  '/$book': typeof BookIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$slug': typeof SlugRoute
-  '/print': typeof PrintRoute
+  '/$book/$slug': typeof BookSlugRoute
+  '/$book/print': typeof BookPrintRoute
+  '/$book/': typeof BookIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$slug' | '/print'
+  fullPaths: '/' | '/$book/$slug' | '/$book/print' | '/$book/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$slug' | '/print'
-  id: '__root__' | '/' | '/$slug' | '/print'
+  to: '/' | '/$book/$slug' | '/$book/print' | '/$book'
+  id: '__root__' | '/' | '/$book/$slug' | '/$book/print' | '/$book/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SlugRoute: typeof SlugRoute
-  PrintRoute: typeof PrintRoute
+  BookSlugRoute: typeof BookSlugRoute
+  BookPrintRoute: typeof BookPrintRoute
+  BookIndexRoute: typeof BookIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,18 +78,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$slug': {
-      id: '/$slug'
-      path: '/$slug'
-      fullPath: '/$slug'
-      preLoaderRoute: typeof SlugRouteImport
+    '/$book/': {
+      id: '/$book/'
+      path: '/$book'
+      fullPath: '/$book/'
+      preLoaderRoute: typeof BookIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/print': {
-      id: '/print'
-      path: '/print'
-      fullPath: '/print'
-      preLoaderRoute: typeof PrintRouteImport
+    '/$book/$slug': {
+      id: '/$book/$slug'
+      path: '/$book/$slug'
+      fullPath: '/$book/$slug'
+      preLoaderRoute: typeof BookSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$book/print': {
+      id: '/$book/print'
+      path: '/$book/print'
+      fullPath: '/$book/print'
+      preLoaderRoute: typeof BookPrintRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -87,8 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SlugRoute: SlugRoute,
-  PrintRoute: PrintRoute,
+  BookSlugRoute: BookSlugRoute,
+  BookPrintRoute: BookPrintRoute,
+  BookIndexRoute: BookIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

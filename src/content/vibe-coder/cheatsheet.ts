@@ -1,4 +1,4 @@
-import { check, code, h2, p, table, type Section } from "./types";
+import { check, code, h2, p, table, type Section } from "../types";
 
 export const cheatSheet: Section = {
   slug: "cheat-sheet",

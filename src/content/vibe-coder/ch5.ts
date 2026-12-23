@@ -1,4 +1,4 @@
-import { code, compare, dont, h2, h3, note, ol, p, rule, ul, type Section } from "./types";
+import { code, compare, dont, h2, h3, note, ol, p, rule, ul, type Section } from "../types";
 
 export const ch5: Section = {
   slug: "debugging-the-fix-loop",

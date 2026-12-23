@@ -1,35 +1,11 @@
-import { ch1 } from "./ch1";
-import { ch2 } from "./ch2";
-import { ch3 } from "./ch3";
-import { ch4 } from "./ch4";
-import { ch5 } from "./ch5";
-import { ch6 } from "./ch6";
-import { cheatSheet } from "./cheatsheet";
-import { copyright, preface, titlePage } from "./front";
-import type { Section, SectionGroup } from "./types";
+import { cyberSecurity } from "./cyber-security";
+import type { Book, Section, SectionGroup } from "./types";
+import { vibeCoder } from "./vibe-coder";
 
-export type { Block, CalloutKind, Section, SectionGroup } from "./types";
+export type { Block, Book, CalloutKind, Section, SectionGroup } from "./types";
 
-export const book = {
-  title: "Vibe Coder",
-  subtitle: "A Practical Guide to Vibe Coding",
-  author: "Mohamed Nasser",
-  imprint: "Moo®",
-} as const;
-
-/** Reading order. The cover lives at "/" and is not a section. */
-export const sections: Section[] = [
-  titlePage,
-  copyright,
-  preface,
-  ch1,
-  ch2,
-  ch3,
-  ch4,
-  ch5,
-  ch6,
-  cheatSheet,
-];
+/** Every book on the shelf, in display order. */
+export const books: Book[] = [vibeCoder, cyberSecurity];
 
 export const groupLabels: Record<SectionGroup, string> = {
   front: "Front Matter",
@@ -37,20 +13,25 @@ export const groupLabels: Record<SectionGroup, string> = {
   back: "Back Matter",
 };
 
+/** The cover sits at /<book>/ and is not a section. */
 export const COVER_SLUG = "";
 
-export function getSection(slug: string): Section | undefined {
-  return sections.find((section) => section.slug === slug);
+export function getBook(id: string): Book | undefined {
+  return books.find((book) => book.id === id);
 }
 
-export function labelFor(slug: string): string {
+export function getSection(book: Book, slug: string): Section | undefined {
+  return book.sections.find((section) => section.slug === slug);
+}
+
+export function labelFor(book: Book, slug: string): string {
   if (slug === COVER_SLUG) return "Cover";
-  return getSection(slug)?.navLabel ?? "";
+  return getSection(book, slug)?.navLabel ?? "";
 }
 
 /** Previous and next stops in reading order, cover included. */
-export function neighbours(slug: string): { prev?: string; next?: string } {
-  const order = [COVER_SLUG, ...sections.map((section) => section.slug)];
+export function neighbours(book: Book, slug: string): { prev?: string; next?: string } {
+  const order = [COVER_SLUG, ...book.sections.map((section) => section.slug)];
   const index = order.indexOf(slug);
   if (index === -1) return {};
   const result: { prev?: string; next?: string } = {};

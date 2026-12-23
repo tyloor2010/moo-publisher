@@ -1,53 +1,60 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
-import cover from "@/assets/vibe-coder-cover.webp.asset.json";
-import { BookLink } from "@/components/book/BookLink";
-import { BookShell } from "@/components/book/BookShell";
-import { ChapterNav } from "@/components/book/ChapterNav";
-import { book, COVER_SLUG } from "@/content";
+import { books } from "@/content";
 
 const description =
-  "Vibe Coder by Mohamed Nasser: a practical guide to building real software with AI agents, from the first prompt to a safe launch.";
+  "Practical technical handbooks by Mohamed Nasser, published by Moo: Vibe Coder and Cyber Security. Read online or export to PDF.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vibe Coder: A Practical Guide to Vibe Coding" },
+      { title: "Moo Books: Vibe Coder and Cyber Security" },
       { name: "description", content: description },
-      { property: "og:title", content: "Vibe Coder: A Practical Guide to Vibe Coding" },
+      { property: "og:title", content: "Moo Books: Vibe Coder and Cyber Security" },
       { property: "og:description", content: description },
-      { property: "og:type", content: "book" },
+      { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: CoverPage,
+  component: Shelf,
 });
 
-function CoverPage() {
+function Shelf() {
   return (
-    <BookShell current={COVER_SLUG}>
-      <section className="mx-auto flex w-full max-w-[68ch] flex-col items-center px-5 py-10 sm:px-8 sm:py-14">
-        <h1 className="sr-only">
-          {book.title}: {book.subtitle}, by {book.author}
-        </h1>
-        <img
-          src={cover.url}
-          alt={`Cover of ${book.title}: ${book.subtitle}, by ${book.author}, published by ${book.imprint}`}
-          width={864}
-          height={1132}
-          fetchPriority="high"
-          decoding="async"
-          className="h-auto w-full max-w-md border border-border"
-        />
-        <BookLink
-          slug="preface"
-          className="mt-10 inline-flex items-center gap-2 border-b border-primary pb-1 font-sans text-sm font-semibold tracking-wide text-primary transition-colors hover:text-heading focus-visible:outline-2 focus-visible:outline-primary print:hidden"
-        >
-          Start reading <ArrowRight className="size-4" aria-hidden />
-        </BookLink>
-      </section>
-      <ChapterNav slug={COVER_SLUG} />
-    </BookShell>
+    <main className="mx-auto min-h-screen w-full max-w-4xl px-5 py-12 font-sans sm:px-8 sm:py-16">
+      <p className="text-lg font-bold text-primary">Moo®</p>
+      <h1 className="mt-6 text-4xl leading-tight font-semibold tracking-tight text-heading sm:text-5xl">
+        Books
+      </h1>
+      <p className="mt-3 text-muted-foreground">By Mohamed Nasser. Read online or export to PDF.</p>
+      <ul className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2">
+        {books.map((book, index) => (
+          <li key={book.id} data-book={book.id} className="min-w-0">
+            <Link
+              to="/$book"
+              params={{ book: book.id }}
+              className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <img
+                src={book.cover.url}
+                alt={`Cover of ${book.title}: ${book.subtitle}`}
+                width={book.cover.width}
+                height={book.cover.height}
+                {...(index === 0 ? { fetchPriority: "high" as const } : {})}
+                decoding="async"
+                className="h-auto w-full border border-border transition-colors group-hover:border-primary"
+              />
+              <h2 className="mt-5 text-xl font-semibold text-heading group-hover:text-primary">
+                {book.title}
+              </h2>
+              <p className="mt-1 text-primary">{book.subtitle}</p>
+              <p className="mt-3 font-serif text-base leading-relaxed text-foreground">
+                {book.description}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
   );
 }

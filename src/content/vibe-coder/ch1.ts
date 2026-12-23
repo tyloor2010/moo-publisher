@@ -1,4 +1,4 @@
-import { dont, h2, h3, note, ol, p, rule, table, ul, type Section } from "./types";
+import { dont, h2, h3, note, ol, p, rule, table, ul, type Section } from "../types";
 
 export const ch1: Section = {
   slug: "what-vibe-coding-is",

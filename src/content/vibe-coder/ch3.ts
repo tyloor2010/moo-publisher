@@ -1,4 +1,4 @@
-import { code, compare, dont, h2, note, ol, p, rule, ul, type Section } from "./types";
+import { code, compare, dont, h2, note, ol, p, rule, ul, type Section } from "../types";
 
 export const ch3: Section = {
   slug: "prompt-like-an-engineer",

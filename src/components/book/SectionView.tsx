@@ -1,9 +1,9 @@
-import type { Section } from "@/content";
+import type { Book, Section } from "@/content";
 
 import { BlockView } from "./Blocks";
 
 /** One section of the book: heading, lede and its blocks. Used on screen and in print. */
-export function SectionView({ section }: { section: Section }) {
+export function SectionView({ book, section }: { book: Book; section: Section }) {
   return (
     <article className="reading mx-auto w-full max-w-[68ch] px-5 py-12 sm:px-8 sm:py-16">
       {section.plain ? null : (
@@ -22,7 +22,7 @@ export function SectionView({ section }: { section: Section }) {
         </header>
       )}
       {section.blocks.map((block, index) => (
-        <BlockView key={index} block={block} />
+        <BlockView key={index} block={block} book={book} />
       ))}
     </article>
   );

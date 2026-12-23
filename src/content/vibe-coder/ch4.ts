@@ -1,4 +1,4 @@
-import { code, dont, h2, h3, note, p, rule, ul, type Section } from "./types";
+import { code, dont, h2, h3, note, p, rule, ul, type Section } from "../types";
 
 export const ch4: Section = {
   slug: "dont-break-your-codebase",

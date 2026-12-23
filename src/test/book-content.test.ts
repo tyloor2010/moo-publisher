@@ -1,47 +1,69 @@
 import { describe, expect, it } from "vitest";
 
-import { neighbours, sections } from "@/content";
+import { books, getBook, neighbours } from "@/content";
 
-const banned = [
-  "in today's fast-paced world",
-  "let's dive in",
-  "game-changer",
-  "game changer",
-  "unlock the power of",
-  "supercharge",
-  "crucial",
-  "tapestry",
-  "ever-evolving",
-  "seamless",
-  "whether you're a beginner or a pro",
-];
+/** Phrases each brief forbids, keyed by book. */
+const banned: Record<string, string[]> = {
+  "vibe-coder": [
+    "in today's fast-paced world",
+    "let's dive in",
+    "game-changer",
+    "game changer",
+    "unlock the power of",
+    "supercharge",
+    "crucial",
+    "tapestry",
+    "ever-evolving",
+    "seamless",
+    "whether you're a beginner or a pro",
+  ],
+  "cyber-security": [
+    "delve",
+    "ever-evolving",
+    "digital landscape",
+    "crucial",
+    "paramount",
+    "tapestry",
+    "robust",
+    "empower",
+    "navigate the complexities",
+    "it is important to note",
+    "game-changer",
+    "game changer",
+  ],
+};
 
-describe("book content", () => {
+describe.each(books.map((book) => [book.id, book] as const))("%s", (id, book) => {
+  const text = JSON.stringify(book.sections).toLowerCase().replaceAll("’", "'");
+
   it("never uses a banned phrase", () => {
-    const text = JSON.stringify(sections).toLowerCase().replaceAll("’", "'");
-    for (const phrase of banned) {
+    const phrases = banned[id] ?? [];
+    expect(phrases.length).toBeGreaterThan(0);
+    for (const phrase of phrases) {
       expect(text, phrase).not.toContain(phrase);
     }
   });
 
-  it("has six chapters, front matter and the cheat sheet, each with a unique address", () => {
-    expect(sections.filter((s) => s.group === "chapters")).toHaveLength(6);
-    expect(sections.filter((s) => s.group === "front").map((s) => s.slug)).toEqual([
-      "title-page",
-      "copyright",
-      "preface",
-    ]);
-    expect(sections.at(-1)?.slug).toBe("cheat-sheet");
-    expect(new Set(sections.map((s) => s.slug)).size).toBe(sections.length);
+  it("does not credit AI generation or carry a template credit", () => {
+    expect(text).not.toMatch(/(written|generated|created|made) (by|with) (an? )?(ai|lovable)/);
   });
 
-  it("does not credit AI generation anywhere", () => {
-    const text = JSON.stringify(sections).toLowerCase();
-    expect(text).not.toMatch(/(written|generated|created) (by|with) (an? )?ai/);
+  it("opens with the title page and gives every section a unique address", () => {
+    expect(book.sections[0]?.slug).toBe("title-page");
+    expect(new Set(book.sections.map((s) => s.slug)).size).toBe(book.sections.length);
+    expect(book.sections.some((s) => s.slug === book.startSlug)).toBe(true);
   });
 
   it("links the cover to the first section and stops at the last", () => {
-    expect(neighbours("")).toEqual({ next: "title-page" });
-    expect(neighbours("cheat-sheet")).toEqual({ prev: "shipping-without-embarrassment" });
+    expect(neighbours(book, "")).toEqual({ next: "title-page" });
+    expect(neighbours(book, book.sections.at(-1)?.slug ?? "").next).toBeUndefined();
+  });
+});
+
+describe("the shelf", () => {
+  it("holds Vibe Coder with six chapters and its cheat sheet", () => {
+    const book = getBook("vibe-coder");
+    expect(book?.sections.filter((s) => s.group === "chapters")).toHaveLength(6);
+    expect(book?.sections.at(-1)?.slug).toBe("cheat-sheet");
   });
 });

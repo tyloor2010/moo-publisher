@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { PanelLeft, Printer } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { book, COVER_SLUG, groupLabels, sections, type SectionGroup } from "@/content";
+import { COVER_SLUG, groupLabels, type Book, type SectionGroup } from "@/content";
 
 import { BookLink } from "./BookLink";
 
@@ -27,7 +27,15 @@ function useScrollProgress(key: string) {
 
 const groups: SectionGroup[] = ["front", "chapters", "back"];
 
-function Contents({ current, onPick }: { current: string; onPick: () => void }) {
+function Contents({
+  book,
+  current,
+  onPick,
+}: {
+  book: Book;
+  current: string;
+  onPick: () => void;
+}) {
   const item = (active: boolean) =>
     `block border-l-2 py-1.5 pr-3 pl-4 text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
       active
@@ -42,6 +50,7 @@ function Contents({ current, onPick }: { current: string; onPick: () => void }) 
       <ul className="mt-3">
         <li>
           <BookLink
+            book={book.id}
             slug={COVER_SLUG}
             className={item(current === COVER_SLUG)}
             onClick={onPick}
@@ -57,11 +66,12 @@ function Contents({ current, onPick }: { current: string; onPick: () => void }) 
             {groupLabels[group]}
           </p>
           <ul className="mt-3">
-            {sections
+            {book.sections
               .filter((section) => section.group === group)
               .map((section) => (
                 <li key={section.slug}>
                   <BookLink
+                    book={book.id}
                     slug={section.slug}
                     className={item(current === section.slug)}
                     onClick={onPick}
@@ -78,10 +88,18 @@ function Contents({ current, onPick }: { current: string; onPick: () => void }) 
   );
 }
 
-export function BookShell({ current, children }: { current: string; children: ReactNode }) {
+export function BookShell({
+  book,
+  current,
+  children,
+}: {
+  book: Book;
+  current: string;
+  children: ReactNode;
+}) {
   const [desktopOpen, setDesktopOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const progress = useScrollProgress(current);
+  const progress = useScrollProgress(`${book.id}/${current}`);
 
   function toggle() {
     if (window.matchMedia("(min-width: 1024px)").matches) {
@@ -101,7 +119,7 @@ export function BookShell({ current, children }: { current: string; children: Re
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div data-book={book.id} className="min-h-screen bg-background">
       <div
         role="progressbar"
         aria-label="Reading progress"
@@ -122,12 +140,21 @@ export function BookShell({ current, children }: { current: string; children: Re
         >
           <PanelLeft className="size-5" aria-hidden />
         </button>
-        <Link to="/" className="flex min-w-0 items-baseline gap-2.5">
-          <span className="shrink-0 text-sm font-bold text-primary">{book.imprint}</span>
-          <span className="truncate text-sm font-semibold text-heading">{book.title}</span>
-        </Link>
+        <div className="flex min-w-0 items-baseline gap-2.5">
+          <Link to="/" aria-label="All books" className="shrink-0 text-sm font-bold text-primary">
+            {book.imprint}
+          </Link>
+          <Link
+            to="/$book"
+            params={{ book: book.id }}
+            className="truncate text-sm font-semibold text-heading"
+          >
+            {book.title}
+          </Link>
+        </div>
         <Link
-          to="/print"
+          to="/$book/print"
+          params={{ book: book.id }}
           aria-label="Print / Export PDF"
           className="inline-flex h-9 shrink-0 items-center gap-2 rounded-sm px-2 text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
         >
@@ -151,7 +178,7 @@ export function BookShell({ current, children }: { current: string; children: Re
           mobileOpen ? "max-lg:visible max-lg:translate-x-0" : "max-lg:invisible max-lg:-translate-x-full"
         } ${desktopOpen ? "lg:visible lg:translate-x-0" : "lg:invisible lg:-translate-x-full"}`}
       >
-        <Contents current={current} onPick={() => setMobileOpen(false)} />
+        <Contents book={book} current={current} onPick={() => setMobileOpen(false)} />
       </aside>
 
       <main

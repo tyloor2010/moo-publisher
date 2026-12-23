@@ -8,7 +8,15 @@ export type Block =
   | { t: "ol"; items: string[] }
   | { t: "check"; items: string[] }
   | { t: "callout"; kind: CalloutKind; text: string }
-  | { t: "compare"; bad: string; badNote: string; good: string; goodNote: string }
+  | {
+      t: "compare";
+      badLabel: string;
+      goodLabel: string;
+      bad: string;
+      badNote: string;
+      good: string;
+      goodNote: string;
+    }
   | { t: "code"; label: string; text: string }
   | { t: "table"; head: string[]; rows: string[][] }
   | { t: "small"; text: string }
@@ -48,4 +56,42 @@ export const compare = (c: {
   badNote: string;
   good: string;
   goodNote: string;
-}): Block => ({ t: "compare", ...c });
+  badLabel?: string;
+  goodLabel?: string;
+}): Block => ({
+  t: "compare",
+  badLabel: c.badLabel ?? "Bad Prompt",
+  goodLabel: c.goodLabel ?? "Good Prompt",
+  bad: c.bad,
+  badNote: c.badNote,
+  good: c.good,
+  goodNote: c.goodNote,
+});
+
+/** Vulnerable pattern next to its patched form. */
+export const fix = (c: { bad: string; badNote: string; good: string; goodNote: string }): Block =>
+  compare({ ...c, badLabel: "Vulnerable", goodLabel: "Fixed" });
+
+export type Book = {
+  /** Address segment: /<id>/... */
+  id: string;
+  title: string;
+  /** The title as it is stacked on the cover and title page. */
+  titleLines: string[];
+  subtitle: string;
+  author: string;
+  imprint: string;
+  description: string;
+  cover: { url: string; width: number; height: number };
+  /** Where "Start reading" on the cover goes. */
+  startSlug: string;
+  sections: Section[];
+  print: {
+    /** CSS page size, e.g. "A4" or "5.5in 8.5in". */
+    size: string;
+    margin: string;
+    fontSize: string;
+    /** Book title left, chapter title right, page number at the foot. */
+    runningHeads: boolean;
+  };
+};

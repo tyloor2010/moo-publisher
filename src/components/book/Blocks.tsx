@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 
-import { book, type Block, type CalloutKind } from "@/content";
+import type { Block, Book, CalloutKind } from "@/content";
 
 import { CopyButton } from "./CopyButton";
 
@@ -64,17 +64,18 @@ function CodeBlock({ label, text }: { label: string; text: string }) {
 
 function PromptCard({
   tone,
+  title,
   text,
   noteText,
 }: {
   tone: "bad" | "good";
+  title: string;
   text: string;
   noteText: string;
 }) {
   const bad = tone === "bad";
-  const title = bad ? "Bad Prompt" : "Good Prompt";
   return (
-    <div className={`flex min-w-0 flex-col border ${bad ? "border-primary/40" : "border-good/40"}`}>
+    <div className={`avoid-break flex min-w-0 flex-col border ${bad ? "border-primary/40" : "border-good/40"}`}>
       <div className="flex items-center justify-between gap-3 border-b border-inherit px-4 py-1.5">
         <span
           className={`font-sans text-xs font-semibold tracking-[0.14em] uppercase ${bad ? "text-primary" : "text-good"}`}
@@ -93,14 +94,16 @@ function PromptCard({
   );
 }
 
-function TitlePage() {
+function TitlePage({ book }: { book: Book }) {
   return (
     <div className="flex min-h-[70vh] flex-col justify-center py-10 font-sans">
       <p className="text-lg font-bold text-primary">{book.imprint}</p>
       <h1 className="mt-16 text-6xl leading-none font-semibold tracking-tight text-heading sm:text-7xl">
-        Vibe
-        <br />
-        Coder
+        {book.titleLines.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
       </h1>
       <p className="mt-5 text-xl text-primary sm:text-2xl">{book.subtitle}</p>
       <p className="mt-24 text-lg font-medium text-heading">{book.author}</p>
@@ -108,7 +111,7 @@ function TitlePage() {
   );
 }
 
-export function BlockView({ block }: { block: Block }) {
+export function BlockView({ block, book }: { block: Block; book: Book }) {
   switch (block.t) {
     case "p":
       return (
@@ -165,9 +168,9 @@ export function BlockView({ block }: { block: Block }) {
       return <Callout kind={block.kind} text={block.text} />;
     case "compare":
       return (
-        <div className="avoid-break my-8 grid gap-4 md:grid-cols-2 lg:-mx-10 xl:-mx-20 print:mx-0 print:grid-cols-2">
-          <PromptCard tone="bad" text={block.bad} noteText={block.badNote} />
-          <PromptCard tone="good" text={block.good} noteText={block.goodNote} />
+        <div className="compare my-8 grid gap-4 md:grid-cols-2 lg:-mx-10 xl:-mx-20 print:mx-0 print:grid-cols-2">
+          <PromptCard tone="bad" title={block.badLabel} text={block.bad} noteText={block.badNote} />
+          <PromptCard tone="good" title={block.goodLabel} text={block.good} noteText={block.goodNote} />
         </div>
       );
     case "code":
@@ -209,6 +212,6 @@ export function BlockView({ block }: { block: Block }) {
         </p>
       );
     case "titlepage":
-      return <TitlePage />;
+      return <TitlePage book={book} />;
   }
 }
