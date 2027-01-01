@@ -27,15 +27,7 @@ function useScrollProgress(key: string) {
 
 const groups: SectionGroup[] = ["front", "chapters", "back"];
 
-function Contents({
-  book,
-  current,
-  onPick,
-}: {
-  book: Book;
-  current: string;
-  onPick: () => void;
-}) {
+function Contents({ book, current, onPick }: { book: Book; current: string; onPick: () => void }) {
   const item = (active: boolean) =>
     `block border-l-2 py-1.5 pr-3 pl-4 text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
       active
@@ -175,7 +167,9 @@ export function BookShell({
       <aside
         data-testid="contents-panel"
         className={`fixed top-14 bottom-0 left-0 z-30 w-72 max-w-[85vw] overflow-y-auto border-r border-border bg-background transition-all duration-200 print:hidden ${
-          mobileOpen ? "max-lg:visible max-lg:translate-x-0" : "max-lg:invisible max-lg:-translate-x-full"
+          mobileOpen
+            ? "max-lg:visible max-lg:translate-x-0"
+            : "max-lg:invisible max-lg:-translate-x-full"
         } ${desktopOpen ? "lg:visible lg:translate-x-0" : "lg:invisible lg:-translate-x-full"}`}
       >
         <Contents book={book} current={current} onPick={() => setMobileOpen(false)} />

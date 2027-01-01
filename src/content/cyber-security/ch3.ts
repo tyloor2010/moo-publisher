@@ -42,7 +42,9 @@ const { rows } = await db.query(sql);`,
     p(
       "Then limit the damage for the day you miss one. The application's database account should have the rights the application needs and no more. It has no business being able to drop tables or read another service's schema.",
     ),
-    p("The same bug exists wherever a string becomes a command. The shell is the other common place:"),
+    p(
+      "The same bug exists wherever a string becomes a command. The shell is the other common place:",
+    ),
     fix({
       bad: `const { exec } = require("node:child_process");
 
@@ -107,7 +109,7 @@ const ok = await argon2.verify(hash, password);`,
 // reads the payload, checks nothing
 const user = jwt.decode(token);`,
       badNote:
-        "Anyone can write a token that says  \"role\": \"admin\".  decode() will return it without complaint.",
+        'Anyone can write a token that says  "role": "admin".  decode() will return it without complaint.',
       good: `const jwt = require("jsonwebtoken");
 
 const user = jwt.verify(token, key, {
@@ -144,7 +146,9 @@ box.textContent = "Hello, " + name;`,
     p(
       "The defence is the same for all three: encode on output, for the context you're writing into. Template engines and frameworks such as React do this by default, which is why most modern XSS comes from the places that opt out: `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, a template's “raw” filter. Search your codebase for those and justify each one. Where you must render user HTML, pass it through a sanitiser such as DOMPurify first.",
     ),
-    p("Then add a Content Security Policy as the second layer, so an injected script has nowhere to load from:"),
+    p(
+      "Then add a Content Security Policy as the second layer, so an injected script has nowhere to load from:",
+    ),
     code(
       "A strict starting policy",
       `Content-Security-Policy: default-src 'self';
@@ -189,7 +193,7 @@ box.textContent = "Hello, " + name;`,
       "The pattern has a name, insecure direct object reference, and switching to random UUIDs doesn't fix it. Unguessable IDs make it harder to stumble on; IDs leak through logs, emails and shared links all the same.",
     ),
     p(
-      "Two relatives are worth checking in the same review. **Missing function-level checks**: the “Delete user” button is hidden from non-admins, but `DELETE /api/users/7` works for anyone who sends it. Hiding a control in the interface is presentation, not authorisation. **Mass assignment**: the profile endpoint copies every field from the request body into the user record, so adding `\"role\": \"admin\"` to the JSON promotes you. Accept a named list of fields and nothing else.",
+      'Two relatives are worth checking in the same review. **Missing function-level checks**: the “Delete user” button is hidden from non-admins, but `DELETE /api/users/7` works for anyone who sends it. Hiding a control in the interface is presentation, not authorisation. **Mass assignment**: the profile endpoint copies every field from the request body into the user record, so adding `"role": "admin"` to the JSON promotes you. Accept a named list of fields and nothing else.',
     ),
     rule(
       "Deny by default. Every route should fail closed unless a check explicitly allows it, and the check belongs on the server, next to the data. Then test it the dull way: two accounts, two browser windows, and one user's IDs pasted into the other's requests.",
@@ -236,12 +240,30 @@ app.get("/preview", async (req, res) => {
     table(
       ["Problem", "What to do"],
       [
-        ["Known-vulnerable dependencies", "Run `npm audit` or your ecosystem's equivalent in CI. Update on a schedule, not after the advisory makes the news."],
-        ["File uploads", "Check type by content, rename on save, store outside the web root, serve from a separate domain."],
-        ["Verbose errors", "Stack traces and SQL errors go to the log. The user gets a reference number."],
-        ["Missing rate limits", "Login, password reset, sign-up and anything that sends email or costs money."],
-        ["Secrets in the repository", "Scan commits before they're pushed. A leaked key is rotated, not deleted."],
-        ["Debug endpoints left on", "No `/debug`, `/actuator`, `/phpinfo.php` or `.git/` reachable in production."],
+        [
+          "Known-vulnerable dependencies",
+          "Run `npm audit` or your ecosystem's equivalent in CI. Update on a schedule, not after the advisory makes the news.",
+        ],
+        [
+          "File uploads",
+          "Check type by content, rename on save, store outside the web root, serve from a separate domain.",
+        ],
+        [
+          "Verbose errors",
+          "Stack traces and SQL errors go to the log. The user gets a reference number.",
+        ],
+        [
+          "Missing rate limits",
+          "Login, password reset, sign-up and anything that sends email or costs money.",
+        ],
+        [
+          "Secrets in the repository",
+          "Scan commits before they're pushed. A leaked key is rotated, not deleted.",
+        ],
+        [
+          "Debug endpoints left on",
+          "No `/debug`, `/actuator`, `/phpinfo.php` or `.git/` reachable in production.",
+        ],
       ],
     ),
     note(

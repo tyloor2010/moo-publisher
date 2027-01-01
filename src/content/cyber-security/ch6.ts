@@ -45,10 +45,22 @@ $ wireshark web.pcap`,
     table(
       ["Feature", "Where", "Why"],
       [
-        ["Display filters", "The bar at the top", "Cut ten thousand packets down to the forty that matter."],
+        [
+          "Display filters",
+          "The bar at the top",
+          "Cut ten thousand packets down to the forty that matter.",
+        ],
         ["Follow stream", "Right-click a packet", "Reassembles one conversation as readable text."],
-        ["Conversations", "Statistics menu", "Who talked to whom, and how much. Find the heavy talker."],
-        ["Protocol hierarchy", "Statistics menu", "What kinds of traffic are in the capture. Spot what shouldn't be."],
+        [
+          "Conversations",
+          "Statistics menu",
+          "Who talked to whom, and how much. Find the heavy talker.",
+        ],
+        [
+          "Protocol hierarchy",
+          "Statistics menu",
+          "What kinds of traffic are in the capture. Spot what shouldn't be.",
+        ],
       ],
     ),
     p(
@@ -65,9 +77,18 @@ $ wireshark web.pcap`,
     table(
       ["Tool in Burp", "Use"],
       [
-        ["Proxy › HTTP history", "Every request the app made. Read it top to bottom once per feature."],
-        ["Repeater", "Resend one request with changes and compare responses. You'll spend most of your time here."],
-        ["Intruder", "Send many variations of a request. Throttled in the free edition, but usable."],
+        [
+          "Proxy › HTTP history",
+          "Every request the app made. Read it top to bottom once per feature.",
+        ],
+        [
+          "Repeater",
+          "Resend one request with changes and compare responses. You'll spend most of your time here.",
+        ],
+        [
+          "Intruder",
+          "Send many variations of a request. Throttled in the free edition, but usable.",
+        ],
         ["Decoder", "Convert Base64, URL and hex encodings back and forth."],
         ["Comparer", "Diff two responses to see what a changed parameter did."],
       ],
@@ -106,7 +127,10 @@ $ wireshark web.pcap`,
         ["sqlmap", "After you can find and exploit SQL injection by hand. Never before."],
         ["Metasploit", "When you study how known exploits are delivered. Not a starting point."],
         ["Hashcat", "When you want to see for yourself how fast weak password hashes fall."],
-        ["Kali Linux", "It's a distribution with the tools pre-installed. Convenient, not a skill."],
+        [
+          "Kali Linux",
+          "It's a distribution with the tools pre-installed. Convenient, not a skill.",
+        ],
       ],
     ),
     dont(
@@ -114,9 +138,7 @@ $ wireshark web.pcap`,
     ),
 
     h2("Practising legally"),
-    p(
-      "You need targets you're allowed to attack. There are plenty, and the good ones are free.",
-    ),
+    p("You need targets you're allowed to attack. There are plenty, and the good ones are free."),
     h3("On your own machine"),
     p(
       "Deliberately vulnerable applications run locally and can be broken without consequence. OWASP Juice Shop is the best known: a modern single-page shop with around a hundred flaws and a scoreboard.",
@@ -133,8 +155,14 @@ $ wireshark web.pcap`,
     table(
       ["Platform", "Good for"],
       [
-        ["PortSwigger Web Security Academy", "Web vulnerabilities, with labs for each. Free, and the best single resource on the subject."],
-        ["OverTheWire: Bandit", "Linux command line, taught through SSH challenges. Start here if the shell is new."],
+        [
+          "PortSwigger Web Security Academy",
+          "Web vulnerabilities, with labs for each. Free, and the best single resource on the subject.",
+        ],
+        [
+          "OverTheWire: Bandit",
+          "Linux command line, taught through SSH challenges. Start here if the shell is new.",
+        ],
         ["TryHackMe", "Guided rooms that explain as they go. Gentle on beginners."],
         ["Hack The Box", "Less guidance, more realistic machines. Move here second."],
         ["picoCTF", "Beginner capture-the-flag problems, available all year."],
@@ -152,10 +180,26 @@ $ wireshark web.pcap`,
     table(
       ["Weeks", "Do", "You're done when"],
       [
-        ["1–2", "Linux shell and networking. OverTheWire Bandit. Capture your own traffic in Wireshark.", "You can explain every packet in a page load."],
-        ["3–6", "Web security. PortSwigger labs on SQL injection, authentication, access control, XSS, SSRF. Then Juice Shop.", "You can find each of Chapter 3's bugs without a hint."],
-        ["7–8", "Build a small server. Harden it with Chapter 4's baseline. Scan it from outside.", "The scan shows only what you intended."],
-        ["9–10", "Detection. Attack your own server, then find yourself in the logs. Write three alerts.", "Someone else could follow your timeline."],
+        [
+          "1–2",
+          "Linux shell and networking. OverTheWire Bandit. Capture your own traffic in Wireshark.",
+          "You can explain every packet in a page load.",
+        ],
+        [
+          "3–6",
+          "Web security. PortSwigger labs on SQL injection, authentication, access control, XSS, SSRF. Then Juice Shop.",
+          "You can find each of Chapter 3's bugs without a hint.",
+        ],
+        [
+          "7–8",
+          "Build a small server. Harden it with Chapter 4's baseline. Scan it from outside.",
+          "The scan shows only what you intended.",
+        ],
+        [
+          "9–10",
+          "Detection. Attack your own server, then find yourself in the logs. Write three alerts.",
+          "Someone else could follow your timeline.",
+        ],
         ["11–12", "One beginner CTF. Write up two things you solved.", "The write-ups are public."],
       ],
     ),
@@ -164,18 +208,34 @@ $ wireshark web.pcap`,
     ),
 
     h2("The jobs, honestly"),
-    p(
-      "“Cyber security” is half a dozen different occupations that share a vocabulary.",
-    ),
+    p("“Cyber security” is half a dozen different occupations that share a vocabulary."),
     table(
       ["Role", "A normal day"],
       [
-        ["SOC analyst", "Triaging alerts, deciding which are real, escalating. Shift work. The most common entry point."],
-        ["Penetration tester", "Testing a client's systems against a scope and a deadline. Then writing the report, which is half the job."],
-        ["Application security engineer", "Reviewing designs and code, building guardrails into the pipeline, talking developers through fixes."],
-        ["Cloud or infrastructure security engineer", "Access policies, network design, hardening, automation. Mostly engineering."],
-        ["Incident responder", "Investigating breaches: logs, disk images, timelines. Calm under pressure, careful with evidence."],
-        ["Governance, risk and compliance", "Policies, audits, vendor reviews. Little hacking, a great deal of influence."],
+        [
+          "SOC analyst",
+          "Triaging alerts, deciding which are real, escalating. Shift work. The most common entry point.",
+        ],
+        [
+          "Penetration tester",
+          "Testing a client's systems against a scope and a deadline. Then writing the report, which is half the job.",
+        ],
+        [
+          "Application security engineer",
+          "Reviewing designs and code, building guardrails into the pipeline, talking developers through fixes.",
+        ],
+        [
+          "Cloud or infrastructure security engineer",
+          "Access policies, network design, hardening, automation. Mostly engineering.",
+        ],
+        [
+          "Incident responder",
+          "Investigating breaches: logs, disk images, timelines. Calm under pressure, careful with evidence.",
+        ],
+        [
+          "Governance, risk and compliance",
+          "Policies, audits, vendor reviews. Little hacking, a great deal of influence.",
+        ],
       ],
     ),
     p(

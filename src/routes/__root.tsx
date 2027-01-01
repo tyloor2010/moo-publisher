@@ -8,10 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -38,9 +37,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -75,17 +71,22 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Moo — Books & Research by Mohamed Nasser" },
-      { name: "description", content: "Explore books and research by Mohamed Nasser, published by Moo. Browse software, AI, robotics and writing titles, preview the pages and download the PDFs." },
+      {
+        name: "description",
+        content:
+          "Explore books and research by Mohamed Nasser, published by Moo. Browse software, AI, robotics and writing titles, preview the pages and download the PDFs.",
+      },
       { name: "author", content: "Mohamed Nasser" },
       { property: "og:title", content: "Moo — Books & Research by Mohamed Nasser" },
-      { property: "og:description", content: "Explore books and research by Mohamed Nasser, published by Moo. Browse software, AI, robotics and writing titles, preview the pages and download the PDFs." },
+      {
+        property: "og:description",
+        content:
+          "Explore books and research by Mohamed Nasser, published by Moo. Browse software, AI, robotics and writing titles, preview the pages and download the PDFs.",
+      },
       { property: "og:site_name", content: "Moo" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -95,8 +96,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.png`, type: "image/png", sizes: "64x64" },
-      { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png`, sizes: "180x180" },
+      {
+        rel: "icon",
+        href: `${import.meta.env.BASE_URL}favicon.png`,
+        type: "image/png",
+        sizes: "64x64",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: `${import.meta.env.BASE_URL}apple-touch-icon.png`,
+        sizes: "180x180",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

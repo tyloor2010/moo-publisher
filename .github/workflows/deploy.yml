@@ -1,5 +1,5 @@
-# Builds the site as plain files and publishes it to GitHub Pages on every change to main.
-# One-time setup in the repository: Settings → Pages → Source → "GitHub Actions".
+# Build the site as plain files and publish it to GitHub Pages on every change to main.
+# Set Pages → Build and deployment → Source to "GitHub Actions" once in repository settings.
 name: Publish to GitHub Pages
 
 on:
@@ -22,25 +22,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
       - id: pages
         uses: actions/configure-pages@v5
       - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
       - run: bun run test
       - name: Build every page as a file
         run: bun run build
         env:
           VITE_STATIC_SITE: "true"
-          # "/repo-name/" for a project site, "/" for a custom domain or a user site.
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}/
-      - name: Collect the built pages, and use the site itself for unknown addresses
-        run: |
-          if [ -d .output/public ]; then out=.output/public; else out=dist/client; fi
-          test -f "$out/index.html"
-          mv "$out" site
-          cp site/index.html site/404.html
+      - name: Add a not-found page for unknown routes
+        run: cp dist/client/index.html dist/client/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: ./dist/client
 
   deploy:
     needs: build

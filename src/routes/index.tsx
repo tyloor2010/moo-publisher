@@ -28,8 +28,8 @@ function Home() {
     <SiteFrame>
       <h1 className="sr-only">Moo books and research</h1>
       <p className="mb-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Books &amp; research by Mohamed Nasser, published by Moo. Explore software, AI, robotics
-        and writing — preview the pages or download a PDF.
+        Books &amp; research by Mohamed Nasser, published by Moo. Explore software, AI, robotics and
+        writing — preview the pages or download a PDF.
       </p>
       <CoverBoard titles={catalogue} eager={4} />
     </SiteFrame>

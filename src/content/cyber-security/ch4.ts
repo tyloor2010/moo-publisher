@@ -110,7 +110,9 @@ passwordauthentication no`,
     p(
       "`limit` allows SSH but rejects a source that opens too many connections in a short time. The last line is how a database should be reachable: from the one application server that needs it, not from everywhere. `ufw status verbose` shows the result.",
     ),
-    p("Underneath, ufw writes rules for the kernel's packet filter. The same policy in native nftables syntax:"),
+    p(
+      "Underneath, ufw writes rules for the kernel's packet filter. The same policy in native nftables syntax:",
+    ),
     code(
       "/etc/nftables.conf",
       `table inet filter {

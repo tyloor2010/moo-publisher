@@ -44,19 +44,28 @@ export const catalogue: CatalogueTitle[] = [
     description:
       "How intelligent systems are built, from the mathematics underneath to the decisions a production team has to make. Sixteen parts and fifty-two chapters, with equations, diagrams and Python listings you can run yourself.",
     cover: { url: fileUrl("thinking-machines-cover.webp"), width: 800, height: 1049 },
-    pdf: { url: fileUrl("thinking-machines.pdf"), filename: "Thinking Machines.pdf", bytes: 4626299 },
+    pdf: {
+      url: fileUrl("thinking-machines.pdf"),
+      filename: "Thinking Machines.pdf",
+      bytes: 4626299,
+    },
   },
   {
     id: "urban-shield-link",
     title: "Urban Shield & Link",
-    subtitle: "Dual-Pipeline Edge Computing System for Urban Intelligence & Missing Persons Detection",
+    subtitle:
+      "Dual-Pipeline Edge Computing System for Urban Intelligence & Missing Persons Detection",
     author: "Mohamed Nasser & Alaa Hani",
     kind: "Research report",
     pages: 20,
     description:
       "A VisionTrack AI report. One camera and one Raspberry Pi 4 run two computer vision pipelines at once: one maps urban hazards, the other searches for registered missing people, with faces blurred at capture to protect privacy.",
     cover: { url: fileUrl("urban-shield-link-cover.webp"), width: 800, height: 1133 },
-    pdf: { url: fileUrl("urban-shield-link.pdf"), filename: "Urban Shield & Link.pdf", bytes: 6885774 },
+    pdf: {
+      url: fileUrl("urban-shield-link.pdf"),
+      filename: "Urban Shield & Link.pdf",
+      bytes: 6885774,
+    },
   },
   {
     id: "vibe-coder",

@@ -42,7 +42,9 @@ export const ch5: Section = {
     p(
       "Go back to the last commit where things worked, or at least where only the original bug existed. This is why Chapter 4 made you commit.",
     ),
-    p("It feels like losing progress. You're losing four layers of wrong guesses. That is progress."),
+    p(
+      "It feels like losing progress. You're losing four layers of wrong guesses. That is progress.",
+    ),
 
     h2("Step 2: Reproduce it yourself"),
     p("Before writing another prompt, make the bug happen on purpose and write down:"),

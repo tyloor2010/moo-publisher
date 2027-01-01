@@ -25,8 +25,14 @@ export const quickReference: Section = {
         ["What can this user run as root?", "`sudo -l`"],
         ["Which programs are setuid?", "`find / -xdev -perm -4000 -type f`"],
         ["Who logged in recently?", "`last -a`"],
-        ["Which addresses fail SSH logins most?", "`grep \"Failed password\" auth.log | grep -oE \"from [0-9.]+\" | sort | uniq -c | sort -rn`"],
-        ["Which status codes is the site returning?", "`awk '{print $9}' access.log | sort | uniq -c | sort -rn`"],
+        [
+          "Which addresses fail SSH logins most?",
+          '`grep "Failed password" auth.log | grep -oE "from [0-9.]+" | sort | uniq -c | sort -rn`',
+        ],
+        [
+          "Which status codes is the site returning?",
+          "`awk '{print $9}' access.log | sort | uniq -c | sort -rn`",
+        ],
       ],
     ),
 

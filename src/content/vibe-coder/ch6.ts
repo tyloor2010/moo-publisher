@@ -184,7 +184,9 @@ document.querySelectorAll("*").forEach((el) => {
       "**Empty state.** What does a brand-new user with no data see?",
       "**Console.** Any red errors during all of the above?",
     ),
-    p("Write down everything that fails. Fix them one at a time, each as its own prompt and commit."),
+    p(
+      "Write down everything that fails. Fix them one at a time, each as its own prompt and commit.",
+    ),
     note(
       "Double-clicking submit is the test that finds the most real bugs. Two orders, two charges, two emails. Disable the button while the request is in flight, and make the server refuse duplicates.",
     ),

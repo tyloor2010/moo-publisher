@@ -16,9 +16,7 @@ export const ch5: Section = {
     p(
       "Who signed in, from where, and did it follow a run of failures? That's authentication logs, for servers and for the identity provider. Who ran something as root? The sudo log. What was asked of the application, and what did it answer? Web access logs. What changed in the cloud account: new keys, new users, changed firewall rules? The provider's audit trail. What did this host talk to? DNS queries and outbound connections.",
     ),
-    p(
-      "Those five cover most investigations. Everything else is a refinement.",
-    ),
+    p("Those five cover most investigations. Everything else is a refinement."),
 
     h2("Reading an auth log"),
     code(

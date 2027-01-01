@@ -9,6 +9,7 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
+    basepath: import.meta.env.BASE_URL.replace(/\/$/, "") || "/",
     scrollRestoration: true,
     // The static (GitHub Pages) build serves each page from its own folder, so addresses end in "/".
     trailingSlash: import.meta.env["VITE_STATIC_SITE"] === "true" ? "always" : "never",

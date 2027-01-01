@@ -48,7 +48,11 @@ export const ch2: Section = {
     table(
       ["You need to…", "Reach for", "Why"],
       [
-        ["See an idea working today", "Browser builder", "No setup, live preview, hosting included"],
+        [
+          "See an idea working today",
+          "Browser builder",
+          "No setup, live preview, hosting included",
+        ],
         [
           "Iterate on layout and copy with a non-technical partner",
           "Browser builder",

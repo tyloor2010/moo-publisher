@@ -21,7 +21,11 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       aria-label={copied ? `Copied: ${label}` : `Copy: ${label}`}
       className="inline-flex shrink-0 items-center gap-1.5 rounded-sm px-2 py-1 font-sans text-xs text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary print:hidden"
     >
-      {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
+      {copied ? (
+        <Check className="size-3.5" aria-hidden />
+      ) : (
+        <Copy className="size-3.5" aria-hidden />
+      )}
       <span>{copied ? "Copied" : "Copy"}</span>
     </button>
   );

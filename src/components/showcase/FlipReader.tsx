@@ -33,7 +33,8 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         // A phone's address bar sliding away changes the height a little; that is not a new layout.
-        const changed = window.innerWidth !== last.width || Math.abs(window.innerHeight - last.height) > 120;
+        const changed =
+          window.innerWidth !== last.width || Math.abs(window.innerHeight - last.height) > 120;
         if (!changed) return;
         last = { width: window.innerWidth, height: window.innerHeight };
         setLayout((value) => value + 1);
@@ -65,7 +66,9 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       if (disposed) return;
       pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
       const task = pdfjs.getDocument({ url: title.pdf.url });
-      cancelLoad = () => { void task.destroy(); };
+      cancelLoad = () => {
+        void task.destroy();
+      };
       pdf = await task.promise;
       if (disposed) return;
       setTotal(pdf.numPages);
@@ -76,7 +79,9 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       const stageWidth = host.current?.clientWidth ?? window.innerWidth - 48;
       const stageHeight = Math.max(220, Math.min(1000, window.innerHeight - 250));
       const spread = stageWidth >= 640;
-      const pageWidth = Math.floor(Math.min(650, spread ? stageWidth / 2 : stageWidth, stageHeight / ratio));
+      const pageWidth = Math.floor(
+        Math.min(650, spread ? stageWidth / 2 : stageWidth, stageHeight / ratio),
+      );
       const pageHeight = Math.floor(pageWidth * ratio);
       root.style.width = `${spread ? pageWidth * 2 : pageWidth}px`;
       const nodes = Array.from({ length: pdf.numPages }, (_, index) => {
@@ -97,14 +102,18 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
         const pdfPage = await pdf.getPage(index + 1);
         if (disposed) return;
         const original = pdfPage.getViewport({ scale: 1 });
-        const scaled = pdfPage.getViewport({ scale: Math.min(2, Math.max(pageWidth, 300) * 1.7 / original.width) });
+        const scaled = pdfPage.getViewport({
+          scale: Math.min(2, (Math.max(pageWidth, 300) * 1.7) / original.width),
+        });
         const canvas = document.createElement("canvas");
         canvas.width = Math.ceil(scaled.width);
         canvas.height = Math.ceil(scaled.height);
         const context = canvas.getContext("2d");
         if (!context) throw new Error("Canvas unavailable");
         await pdfPage.render({ canvas, canvasContext: context, viewport: scaled }).promise;
-        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.92));
+        const blob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, "image/webp", 0.92),
+        );
         canvas.width = canvas.height = 0;
         pdfPage.cleanup();
         if (disposed || !blob || Math.abs(index - current) > 4) return;
@@ -134,11 +143,15 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
         }
         for (const offset of [0, 1, -1, 2, -2, 3, -3, 4, -4]) {
           const number = index + offset;
-          if (number < 0 || number >= nodes.length || pending.has(number) || images.has(number)) continue;
+          if (number < 0 || number >= nodes.length || pending.has(number) || images.has(number))
+            continue;
           pending.add(number);
-          queue = queue.then(() => renderPage(number)).catch(() => {
-            if (!disposed) setError(true);
-          }).finally(() => pending.delete(number));
+          queue = queue
+            .then(() => renderPage(number))
+            .catch(() => {
+              if (!disposed) setError(true);
+            })
+            .finally(() => pending.delete(number));
         }
       }
 
@@ -152,10 +165,16 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       await renderPage(start);
       if (disposed) return;
       const book = new library.PageFlip(root, {
-        width: pageWidth, height: pageHeight, size: "fixed", startPage: start,
-        showCover: true, usePortrait: true, autoSize: false,
+        width: pageWidth,
+        height: pageHeight,
+        size: "fixed",
+        startPage: start,
+        showCover: true,
+        usePortrait: true,
+        autoSize: false,
         flippingTime: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 750,
-        maxShadowOpacity: 0.25, mobileScrollSupport: false,
+        maxShadowOpacity: 0.25,
+        mobileScrollSupport: false,
       });
       flip.current = book;
       book.on("flip", (event) => {
@@ -180,7 +199,9 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
       nearby(start);
       setReady(true);
     }
-    void open().catch(() => { if (!disposed) setError(true); });
+    void open().catch(() => {
+      if (!disposed) setError(true);
+    });
     return () => {
       disposed = true;
       flip.current?.destroy();
@@ -191,31 +212,92 @@ export default function FlipReader({ title }: { title: CatalogueTitle }) {
     };
   }, [title, layout]);
 
-  const buttonClass = "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background text-heading hover:bg-accent disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-primary";
+  const buttonClass =
+    "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background text-heading hover:bg-accent disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-primary";
   const lastVisible = landscape && page > 1 ? Math.min(total, page + 1) : page;
-  const pageLabel = lastVisible > page ? `Pages ${page}–${lastVisible} of ${total}` : `Page ${page} of ${total}`;
+  const pageLabel =
+    lastVisible > page ? `Pages ${page}–${lastVisible} of ${total}` : `Page ${page} of ${total}`;
   return (
-    <div className="flip-reader" onKeyDown={(event) => {
-      if (event.target instanceof HTMLInputElement) return;
-      if (event.key === "ArrowRight") { event.preventDefault(); flip.current?.flipNext(); }
-      if (event.key === "ArrowLeft") { event.preventDefault(); flip.current?.flipPrev(); }
-    }}>
-      {error && <p role="alert" className="text-center text-destructive">This preview could not load. You can still download the original PDF below.</p>}
-      {!ready && !error && <p role="status" className="text-center text-muted-foreground">Opening book…</p>}
-      <div ref={host} className="flip-stage" data-shift={shift} data-layout={layout} aria-label="Book pages" />
-      <div className="flip-toolbar">
-        <button aria-label="Previous page" className={buttonClass} disabled={!ready || page === 1} onClick={() => flip.current?.flipPrev()}><ArrowLeft className="size-4" aria-hidden /></button>
-        <p role="status" aria-live="polite" className="text-sm tabular-nums">{ready ? pageLabel : "Loading…"}</p>
-        <button aria-label="Next page" className={buttonClass} disabled={!ready || lastVisible >= total} onClick={() => flip.current?.flipNext()}><ArrowRight className="size-4" aria-hidden /></button>
-        <form className="flex items-center gap-2" onSubmit={(event) => {
+    <div
+      className="flip-reader"
+      onKeyDown={(event) => {
+        if (event.target instanceof HTMLInputElement) return;
+        if (event.key === "ArrowRight") {
           event.preventDefault();
-          const requested = Number(jump);
-          if (Number.isInteger(requested) && requested >= 1 && requested <= total) flip.current?.turnToPage(requested - 1);
-        }}>
-          <input aria-label="Page number" type="number" min={1} max={total || 1} value={jump} onChange={(event) => setJump(event.target.value)} className="w-16 rounded-md border border-border bg-background px-2 py-1 text-sm" />
-          <button type="submit" disabled={!ready} className="text-sm font-medium text-primary">Go</button>
+          flip.current?.flipNext();
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          flip.current?.flipPrev();
+        }
+      }}
+    >
+      {error && (
+        <p role="alert" className="text-center text-destructive">
+          This preview could not load. You can still download the original PDF below.
+        </p>
+      )}
+      {!ready && !error && (
+        <p role="status" className="text-center text-muted-foreground">
+          Opening book…
+        </p>
+      )}
+      <div
+        ref={host}
+        className="flip-stage"
+        data-shift={shift}
+        data-layout={layout}
+        aria-label="Book pages"
+      />
+      <div className="flip-toolbar">
+        <button
+          aria-label="Previous page"
+          className={buttonClass}
+          disabled={!ready || page === 1}
+          onClick={() => flip.current?.flipPrev()}
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+        </button>
+        <p role="status" aria-live="polite" className="text-sm tabular-nums">
+          {ready ? pageLabel : "Loading…"}
+        </p>
+        <button
+          aria-label="Next page"
+          className={buttonClass}
+          disabled={!ready || lastVisible >= total}
+          onClick={() => flip.current?.flipNext()}
+        >
+          <ArrowRight className="size-4" aria-hidden />
+        </button>
+        <form
+          className="flex items-center gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const requested = Number(jump);
+            if (Number.isInteger(requested) && requested >= 1 && requested <= total)
+              flip.current?.turnToPage(requested - 1);
+          }}
+        >
+          <input
+            aria-label="Page number"
+            type="number"
+            min={1}
+            max={total || 1}
+            value={jump}
+            onChange={(event) => setJump(event.target.value)}
+            className="w-16 rounded-md border border-border bg-background px-2 py-1 text-sm"
+          />
+          <button type="submit" disabled={!ready} className="text-sm font-medium text-primary">
+            Go
+          </button>
         </form>
-        <a href={title.pdf.url} download={title.pdf.filename} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"><Download className="size-4" aria-hidden /> Download PDF</a>
+        <a
+          href={title.pdf.url}
+          download={title.pdf.filename}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+        >
+          <Download className="size-4" aria-hidden /> Download PDF
+        </a>
       </div>
     </div>
   );

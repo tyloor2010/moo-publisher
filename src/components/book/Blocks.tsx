@@ -17,7 +17,10 @@ function Inline({ text }: { text: string }): ReactNode {
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={index} className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.85em] break-words">
+        <code
+          key={index}
+          className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.85em] break-words"
+        >
           {part.slice(1, -1)}
         </code>
       );
@@ -75,7 +78,9 @@ function PromptCard({
 }) {
   const bad = tone === "bad";
   return (
-    <div className={`avoid-break flex min-w-0 flex-col border ${bad ? "border-primary/40" : "border-good/40"}`}>
+    <div
+      className={`avoid-break flex min-w-0 flex-col border ${bad ? "border-primary/40" : "border-good/40"}`}
+    >
       <div className="flex items-center justify-between gap-3 border-b border-inherit px-4 py-1.5">
         <span
           className={`font-sans text-xs font-semibold tracking-[0.14em] uppercase ${bad ? "text-primary" : "text-good"}`}
@@ -170,7 +175,12 @@ export function BlockView({ block, book }: { block: Block; book: Book }) {
       return (
         <div className="compare my-8 grid gap-4 md:grid-cols-2 lg:-mx-10 xl:-mx-20 print:mx-0 print:grid-cols-2">
           <PromptCard tone="bad" title={block.badLabel} text={block.bad} noteText={block.badNote} />
-          <PromptCard tone="good" title={block.goodLabel} text={block.good} noteText={block.goodNote} />
+          <PromptCard
+            tone="good"
+            title={block.goodLabel}
+            text={block.good}
+            noteText={block.goodNote}
+          />
         </div>
       );
     case "code":

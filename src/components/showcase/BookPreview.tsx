@@ -1,6 +1,12 @@
 import { lazy, Suspense, useState } from "react";
 import { BookOpen } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import type { CatalogueTitle } from "@/content/catalogue";
 
 const FlipReader = lazy(() => import("./FlipReader"));
@@ -17,9 +23,15 @@ export function BookPreview({ title }: { title: CatalogueTitle }) {
       <DialogContent className="book-preview-dialog">
         <header className="pr-8">
           <DialogTitle className="text-heading">{title.title}</DialogTitle>
-          <DialogDescription className="mt-2">Drag a page corner, swipe, or use the arrows to turn the pages.</DialogDescription>
+          <DialogDescription className="mt-2">
+            Drag a page corner, swipe, or use the arrows to turn the pages.
+          </DialogDescription>
         </header>
-        {open && <Suspense fallback={<p role="status">Opening book…</p>}><FlipReader title={title} /></Suspense>}
+        {open && (
+          <Suspense fallback={<p role="status">Opening book…</p>}>
+            <FlipReader title={title} />
+          </Suspense>
+        )}
       </DialogContent>
     </Dialog>
   );

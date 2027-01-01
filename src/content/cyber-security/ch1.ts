@@ -27,9 +27,7 @@ export const ch1: Section = {
     p(
       "The obvious part is the product: web pages, API endpoints, the login form. Then there's everything around it. Subdomains somebody created two years ago. The staging copy with real data and a weaker password. An old `/api/v1` nobody turned off. Ports open on a server because a default said so. The CI system that holds deploy credentials. Every third-party script loaded into your pages and every package in your dependency tree. And the people: whoever can reset a password over the phone is part of the surface.",
     ),
-    p(
-      "You can't defend what you haven't listed. Start with what's listening. On any Linux host:",
-    ),
+    p("You can't defend what you haven't listed. Start with what's listening. On any Linux host:"),
     code(
       "What is this machine exposing?",
       `$ ss -tln
@@ -154,9 +152,18 @@ LISTEN  127.0.0.1:6379        0.0.0.0:*`,
     table(
       ["Fix", "Because"],
       [
-        ["Multi-factor authentication on email, cloud console, code hosting, VPN", "Stolen passwords stop being enough."],
-        ["Patch anything that faces the internet within days", "Public exploits follow advisories fast."],
-        ["Remove what shouldn't be exposed: databases, admin panels, test systems", "The service that isn't reachable can't be attacked."],
+        [
+          "Multi-factor authentication on email, cloud console, code hosting, VPN",
+          "Stolen passwords stop being enough.",
+        ],
+        [
+          "Patch anything that faces the internet within days",
+          "Public exploits follow advisories fast.",
+        ],
+        [
+          "Remove what shouldn't be exposed: databases, admin panels, test systems",
+          "The service that isn't reachable can't be attacked.",
+        ],
         ["Tested, offline-capable backups", "The answer to ransomware and to your own mistakes."],
         ["Central logs you actually read", "Without them you find out from a customer."],
       ],
